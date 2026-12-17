@@ -651,11 +651,6 @@ class LaneDetector:
                         0.6, (0, 255, 255), 2)
         cv2.putText(result, "CENTER: " + center_status,
                     (12, 77), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
-        # Callers that will not look at the debug panels this frame (camera5_node,
-        # 2026-12-17) set debug_panels=False: the two full-size panels and their
-        # hstack cost ~25 ms per 1080p frame. Default keeps the old behaviour.
-        if not getattr(self, 'debug_panels', True):
-            return result, None
         panels = []
         for title, picture in [("Bird Eye View: white / yellow", bird),
                                ("Sliding Windows: left red / right blue", debug)]:

@@ -122,8 +122,7 @@ class GnssLocalizer(Node):
         self.gps_port = int(p('gps_port', 9301).value)
         self.imu_port = int(p('imu_port', 9302).value)
         # GPS antenna mount in the vehicle frame (MORAI sensor setup: x fwd, y left, z up)
-        # antenna_y_m 0.005 -> -0.045 (2026-12-16, user request): estimate shifts 5 cm left, so the car drives 5 cm further right.
-        self.lever = (float(p('antenna_x_m', 1.400).value), float(p('antenna_y_m', -0.045).value),
+        self.lever = (float(p('antenna_x_m', 1.400).value), float(p('antenna_y_m', 0.005).value),
                       float(p('antenna_z_m', 1.153).value))
         self.gps_timeout = float(p('gps_timeout_s', .35).value)
         self.imu_timeout = float(p('imu_timeout_s', .2).value)
@@ -187,14 +186,6 @@ class GnssLocalizer(Node):
         # >2 m step as a reposition and stops for a fresh plan).
         self.reanchor_rate = float(self.declare_parameter('reanchor_rate_mps', 1.0).value)
         self.corr = None     # (t, ex, ey): published = gps-anchored estimate + decaying offset
-        # Tunnel exit (2026-12-17): the dead-reckoned estimate can leave the zone polygon ~10 m before
-        # the car does. The first fix then re-anchors inside the polygon, the zone was re-entered and
-        # the next reacquisition overwrote the still-decaying offset: a 7.6 m step in the published
-        # pose, a reroute and a stop off the lane. Now a reacquisition keeps the remaining offset
-        # (published pose stays continuous) and the zone is not re-entered for zone_reentry_hold_s
-        # after a fix, since GNSS has just been shown to work there.
-        self.reentry_hold_s = float(self.declare_parameter('zone_reentry_hold_s', 3.0).value)
-        self.reacquired_at = None
         self.shadow = None   # (along, left) error of the dead-reckoned pose vs the ignored GPS, in the zone
         self.cal_dist = 0.; self.cal_wheel = 0.; self.cal_n = 0
         # Heading guard: after a MORAI teleport the IMU keeps its pre-teleport heading until the car
@@ -275,9 +266,7 @@ class GnssLocalizer(Node):
                     if self.zone_entry is not None and est is not None:
                         # first fix after the zone: record the dead-reckoning error, then re-anchor
                         self.last_exit_jump = round(math.hypot(bx - est[1], by - est[2]), 3)
-                        rx_, ry_ = self.corr_remaining(now)
-                        self.corr = (now, est[1] - bx + rx_, est[2] - by + ry_)
-                        self.reacquired_at = now
+                        self.corr = (now, est[1] - bx, est[2] - by)
                         self.zone_entry = None; reanchor = True
                         self.get_logger().info(f'GNSS reacquired after zone; dead-reckoning error {self.last_exit_jump} m')
                     self.counts['gps'] += 1
@@ -434,16 +423,6 @@ class GnssLocalizer(Node):
             return
         self.course_bias += .05 * (meas - self.course_bias); self.bias_updates += 1
 
-    def corr_remaining(self, now):
-        """Part of the post-zone offset not yet removed at `now` (x, y), as tick() would apply it."""
-        c = self.corr
-        if c is None:
-            return 0., 0.
-        mag = math.hypot(c[1], c[2]); left = mag - self.reanchor_rate * (now - c[0])
-        if left <= 0 or mag < 1e-6:
-            return 0., 0.
-        return c[1] * left / mag, c[2] * left / mag
-
     def state(self, now):
         with self.lock:
             fix, imu, est, spd = self.fix, self.imu, self.est, self.speed
@@ -462,9 +441,6 @@ class GnssLocalizer(Node):
         x = est[1] + v * math.cos(course) * dt
         y = est[2] + v * math.sin(course) * dt
         zone = any(point_in_polygon(x, y, poly) for poly in self.denied)
-        if (zone and not self.in_zone and self.reacquired_at is not None
-                and now - self.reacquired_at < self.reentry_hold_s):
-            zone = False
         with self.lock:
             if self.est is est:
                 self.est = (now, x, y)
@@ -525,8 +501,7 @@ class GnssLocalizer(Node):
                      shadow_dr_minus_gps_along_left_m=self.shadow, heading_source=self.heading_source,
                      heading_offset_deg=round(math.degrees(self.yaw_offset), 2), teleports=self.teleports, imu_refreshes=self.refreshes,
                      position_gain=self.pos_gain, innovation_mean_m=round(self.innov_sum / self.innov_n, 4) if self.innov_n else None,
-                     innovation_max_m=round(self.innov_max, 3), position_snaps=self.snaps,
-                     reanchor_remaining_m=round(math.hypot(*self.corr_remaining(time.monotonic())), 3), **self.counts)
+                     innovation_max_m=round(self.innov_max, 3), position_snaps=self.snaps, **self.counts)
         self.status_pub.publish(String(data=json.dumps(d)))
 
 
