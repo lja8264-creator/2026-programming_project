@@ -131,10 +131,6 @@ class PathTracker(Node):
         self.status_pub=self.create_publisher(String,'/navigation/controller_status',qos)
         self.create_subscription(CmdAndPoseVel,'/vehicle/state',self.on_state,1)
         self.create_subscription(RoutePlan,'/planning/route',self.on_route,qos)
-        # Destination change while driving (global_planner /mgeo/redirect_goal): the route whose stamp the notice
-        # names continues the started mission through the automatic-start path instead of ending it.
-        self.redirect_stamps=[];self.route_continues=False
-        self.create_subscription(String,'/navigation/route_redirect',self.on_redirect,qos)
         latest=QoSProfile(depth=1,reliability=ReliabilityPolicy.BEST_EFFORT)
         self.last_accident_result = None
         self.last_accident_wait = None
@@ -199,26 +195,7 @@ class PathTracker(Node):
             steering_rate_per_second=self.steering_rate_per_second,**self.lookahead_policy)
         self.profile=SpeedProfile(xy,self.speed,self.corner,deceleration=.5)
 
-    def on_redirect(self,msg):
-        try:stamp=[int(v) for v in json.loads(msg.data)['route_stamp']]
-        except (ValueError,KeyError,TypeError):return
-        self.redirect_stamps=(self.redirect_stamps+[stamp])[-4:]
-        # notice after its route: continue now
-        if stamp==self.route_stamp and self.route_continues and self.route is not None and not self.active:
-            self.continue_redirected_mission()
-
-    def continue_redirected_mission(self):
-        """Re-arm the mission on the redirected route exactly as an automatic start does."""
-        self.route_continues=False
-        if not (self.drive_enabled and self.lattice_enabled):return
-        self.started=True
-        self.auto_pending_until=time.monotonic()+8.
-        try:self.activate_or_recover();self.auto_pending_until=0.;self.alignment_pending=False
-        except ValueError as error:self.reason='REDIRECT: waiting for the new local plan: '+str(error)
-
     def on_route(self,msg):
-        # a started mission continues only on a route announced by /navigation/route_redirect
-        mission_live=bool(self.started or self.active);self.route_continues=False
         self.goal_braking=None
         self.pose_recovery_stamp=None
         self.cancel_steering_alignment()
@@ -242,9 +219,6 @@ class PathTracker(Node):
             if np.any(distance<1e-5) or distance.max()>3 or distance.sum()<2:
                 raise ValueError('Route has duplicate/disconnected points or is too short')
             self.route=msg;self.make_follower();self.reason='READY: preview, manual start required'
-            self.route_continues=mission_live
-            if mission_live and self.route_stamp in self.redirect_stamps:
-                self.continue_redirected_mission();return
             if self.auto_start and self.drive_enabled:
                 try:
                     age=self.get_clock().now().nanoseconds/1e9-(msg.header.stamp.sec+msg.header.stamp.nanosec/1e9)
@@ -330,8 +304,8 @@ class PathTracker(Node):
                 self.local_follower.done=True
                 return self.local_follower,0.
         if not msg.valid or msg.blocked:raise ValueError(msg.status or 'Lattice blocked')
-        if (time.monotonic()-self.local_rx>1.5 or not 0<=now-stamp<=1.5
-                or not (0<obstacle<=now) or (age_stop_enabled(self) and now-obstacle>1.5)):raise ValueError('Lattice/obstacle input stale')
+        if (time.monotonic()-self.local_rx>.5 or not 0<=now-stamp<=.5
+                or not (0<obstacle<=now) or (age_stop_enabled(self) and now-obstacle>.6)):raise ValueError('Lattice/obstacle input stale')
         if not math.isfinite(msg.target_speed_mps) or not 0<msg.target_speed_mps<=self.road_speed.ceiling_kmh/3.6+.001:raise ValueError('Lattice speed invalid')
         key=(msg.header.stamp.sec,msg.header.stamp.nanosec)
         if self.local_key!=key:
@@ -339,11 +313,8 @@ class PathTracker(Node):
             xy=np.array([[p.pose.position.x,p.pose.position.y] for p in msg.poses],float)
             distance=np.linalg.norm(np.diff(xy,axis=0),axis=1)
             if not np.isfinite(xy).all() or np.any(distance<1e-5) or distance.max()>1.5:raise ValueError('Invalid local path geometry')
-            terminal=bool(msg.terminal and self.route is not None and self.route.poses
-                and math.hypot(float(xy[-1,0])-self.route.poses[-1].pose.position.x,
-                               float(xy[-1,1])-self.route.poses[-1].pose.position.y)<=2.0)
             previous=self.local_follower
-            if (previous is not None and previous.terminal == terminal
+            if (previous is not None and previous.terminal == msg.terminal
                     and previous.speed == self.speed and np.array_equal(previous.xy, xy)):
                 self.local_key = key
                 eff_speed_kmh=(min(self.road_speed.ceiling_kmh,max(self.speed,msg.target_speed_mps*3.6))
@@ -351,7 +322,7 @@ class PathTracker(Node):
                 return previous, min(eff_speed_kmh, msg.target_speed_mps*3.6)
             preview,minimum=local_pursuit_limits(msg.status,msg.target_speed_mps,self.turn_preview_angle,self.minimum_lookahead)
             self.local_follower=Follower(np.column_stack([xy,np.zeros(len(xy)),np.full(len(xy),msg.map_id)]),self.speed,self.wheelbase,self.max_steer,sign=1,command_limit=self.steering_limit,
-                curvature_lookahead=self.curvature_lookahead,turn_preview_angle=preview,minimum_lookahead=minimum,terminal=terminal,
+                curvature_lookahead=self.curvature_lookahead,turn_preview_angle=preview,minimum_lookahead=minimum,terminal=msg.terminal,
                 steering_rate_per_second=self.steering_rate_per_second,lane_change=msg.status!='FOLLOW_GLOBAL',**self.lookahead_policy)
             self.local_follower.steer=self.last_emitted_steer
             self.local_follower.filtered_steer=self.last_filtered_steer

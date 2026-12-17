@@ -90,7 +90,8 @@ def pursuit_geometry(xy,arc,curvature,progress,pose,settings,*,current_curvature
         hs_bonus=.012*max(0.,v_abs-10.)**2
         lookahead=min(settings.maximum_lookahead_m,max(2.4+.82*v_abs+hs_bonus,v_abs*.78))
     else:
-        lookahead=min(settings.maximum_lookahead_m,settings.lookahead_base_m+v_abs*settings.lookahead_time_s)
+        hs_bonus=.014*max(0.,v_abs-10.)**2
+        lookahead=min(settings.maximum_lookahead_m,settings.lookahead_base_m+v_abs*settings.lookahead_time_s+hs_bonus)
     curve_val=0.
     if settings.curvature_lookahead:
         window=(arc>=progress)&(arc<=progress+lookahead+3.5)

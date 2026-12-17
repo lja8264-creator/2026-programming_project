@@ -477,9 +477,6 @@ class VehicleCommandBridge(Node):
             result=braking_envelope([p.x,p.y,yaw,state.twist.linear.x],objects,env,
                 requested,curvature,now-stamp_seconds(self.tracked.header.stamp),
                 self.cfg['safety_reaction_s'],self.cfg['safety_deceleration_mps2'],self.cfg['safety_clearance_m'],path=path)
-            if result.get('envelope_source')!='LOCAL_PATH' and command is not None and command.active and not command.stop and command.target_speed_mps>0.:
-                result=dict(result,emergency=False,speed_cap_mps=requested,safe_speed_limit_mps=float('inf'),
-                    clearance_m=None,reason='CLEAR_LOCAL_PATH_ONLY')
             # Highway mode (outside the toll plaza, which releases highway mode
             # 130 m before entry): emergency braking/latch is disabled.
             highway_mode=bool(not in_toll and getattr(getattr(self,'road_speed',None),'highway',False))
@@ -507,7 +504,7 @@ class VehicleCommandBridge(Node):
                         # Evidence must never prevent or release an emergency.
                         self.safety_latch_event=dict(captured_at=now,reason=result['reason'],diagnostic_error=str(error))
                     self.get_logger().warning('Safety latch trigger: '+json.dumps(self.safety_latch_event))
-            if not highway_override and not tunnel_override and result.get('envelope_source')=='LOCAL_PATH' and self.cfg.get('anticipatory_braking_enabled',False) and not result['emergency']:
+            if not highway_override and not tunnel_override and self.cfg.get('anticipatory_braking_enabled',False) and not result['emergency']:
                 soft=anticipatory_braking_cap([p.x,p.y,yaw,state.twist.linear.x],objects,env,
                     requested,curvature,now-stamp_seconds(self.tracked.header.stamp),
                     reaction=self.cfg['safety_reaction_s'],deceleration=self.cfg['anticipatory_braking_deceleration_mps2'],

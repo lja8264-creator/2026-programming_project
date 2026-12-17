@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live MORAI ROS 2 + UDP Operational Runner & RViz Bay Selector for Parking v1.8 Pure SAC (Model C 3.0M).
+"""Live MORAI ROS 2 + UDP Operational Runner & RViz Bay Selector for Parking v1.8 Pure SAC (Model C 2.0M).
 
 Features:
   - Loads v1.8 [512, 512, 256] Pure SAC Model C (`pure_sac_model_C_net512_3.00M_seed_105.zip`, 2.0M→3.0M polish) by default.
@@ -81,7 +81,7 @@ class FailSafeMoraiUdpSender:
 
         self._parking_packet = parking_packet
         self.addr = (host, int(port))
-        self.max_speed_mps = float(np.clip(max_speed_mps, 0.20, 10.0 / 3.6))
+        self.max_speed_mps = float(np.clip(max_speed_mps, 0.20, 2.00))
         self.wire_max_steer_rad = float(wire_max_steer_rad)
         self._sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self._lock = threading.Lock()
@@ -93,7 +93,6 @@ class FailSafeMoraiUdpSender:
         self._stop = True
         self._deadline = 0.0
         self.packets_sent = 0
-        self._last_error_log = -math.inf
         self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
 
@@ -145,12 +144,8 @@ class FailSafeMoraiUdpSender:
                     )
                     self._sock.sendto(pkt, self.addr)
                     self.packets_sent += 1
-                except (ValueError, OSError) as exc:
-                    if now - self._last_error_log >= 1.0:
-                        print(f"[v1.8 MORAI] UDP command failed: {exc}", flush=True)
-                        self._last_error_log = now
-                    if isinstance(exc, ValueError):
-                        self.command(0., 0., gr, True)
+                except Exception:
+                    pass
             time.sleep(0.02)
 
     def close(self) -> None:
@@ -212,7 +207,6 @@ def plan_aisle_approach_if_needed(
     target_bay_id: str,
     start_state: VehicleState,
     extra_obstacles: tuple[ObstacleSpec, ...],
-    min_handoff_dist_m: float = 0.0,
 ) -> tuple[list[tuple[float, float, float]], VehicleState, list[tuple[float, float, float]]] | None:
     """Plan a smooth collision-free forward aisle path from a far lot position to an aisle handoff pose near `target_bay_id`."""
     bay = layout.get_bay(target_bay_id)
@@ -251,12 +245,6 @@ def plan_aisle_approach_if_needed(
                 cand = VehicleState(x=float(pt[0]), y=float(pt[1]), theta=th, v=0.0, delta=0.0, engaged_gear=1)
                 cbody = shapely.Polygon(body_polygon(cand, vp))
                 if not shapely.covers(aisle_free, cbody) or aisle_free.boundary.distance(cbody) < 0.08:
-                    continue
-                # The aisle follower only steers along the path, it cannot turn on the spot: a handoff
-                # that needs a large heading change must be far enough away to drive that turn.
-                d_c = math.hypot(cand.x - start_state.x, cand.y - start_state.y)
-                dyaw_c = abs(wrap_angle(cand.theta - start_state.theta))
-                if d_c < min_handoff_dist_m or (dyaw_c > math.radians(30.0) and d_c < HANDOFF_TURN_RADIUS_M * dyaw_c):
                     continue
                 candidates.append(cand)
 
@@ -400,7 +388,6 @@ def plan_aisle_approach_if_needed(
 
 
 BAY_INTRUSION_M = 0.30
-HANDOFF_TURN_RADIUS_M = 3.7  # MORAI minimum turning radius at full wire steer
 
 
 def bay_intrusion_region(scene: TargetBayCollisionScene, target_bay_id: str):
@@ -428,21 +415,6 @@ def main() -> None:
     parser.add_argument("--pure-sac-only", action="store_true", help="Never use aisle approach even when starting 30m away across the parking lot.")
     parser.add_argument("--max-speed-mps", type=float, default=0.85, help="MORAI UDP velocity cap in m/s (default 0.85 m/s = 3.06 km/h for smooth MORAI velocity loop).")
     parser.add_argument("--log-dir", type=Path, default=None)
-    parser.add_argument("--lap", action="store_true",
-                        help="Search lap first (lot_lap.py: ring once, then into the middle aisle) at --lap-speed-mps; "
-                             "/parking/lap_control PAUSE|RESUME; a bay picked on /parking/rl_goal ends the lap and parks; "
-                             "exits after that one parking mission.")
-    parser.add_argument("--udp-port", type=int, default=9093, help="MORAI command port (tests use another one).")
-    parser.add_argument("--udp-lease", type=Path, default=Path("/tmp/morai_parking_udp_9093.lock"),
-                        help="flock file that silences vehicle_command_bridge (tests use another one).")
-    parser.add_argument("--lap-speed-mps", type=float, default=10.0 / 3.6,
-                        help="Search lap speed cap (10 km/h, operator 2026-12-17; was 5 km/h). Corners still slow "
-                             "to sqrt(0.8 m/s^2 / curvature) and the predictive emergency brake covers the higher speed.")
-    parser.add_argument("--pose-shift-right-m", type=float, default=0.05,
-                        help="Move the /vehicle/state pose this far to the vehicle's right before parking uses it "
-                             "(operator 2026-12-17: every bay ended right of the paint). gnss_localizer antenna_y_m went "
-                             "0.005 -> -0.045 on 2026-12-16 for highway driving, which puts the estimate 5 cm left of the "
-                             "old one; 0.05 restores the old parking reference without touching driving. 0 = off.")
     args = parser.parse_args()
 
     import rclpy
@@ -600,7 +572,7 @@ def main() -> None:
         st_m.pose.position.z = 1.2
         st_m.scale.z = 0.72
         st_m.color.r = st_m.color.g = st_m.color.b = st_m.color.a = 1.0
-        st_m.text = f"v1.8 Pure SAC (Model C 3.0M) | {status_banner[0]} | {sel or '대기 중'}\n{status_banner[1][:110]}"
+        st_m.text = f"v1.8 Pure SAC (Model C 2.0M) | {status_banner[0]} | {sel or '대기 중'}\n{status_banner[1][:110]}"
         arr.markers.append(st_m)
         pub_bays.publish(arr)
 
@@ -649,17 +621,6 @@ def main() -> None:
     node.create_subscription(PoseStamped, "/parking/rl_goal", lambda m: on_rviz_click(m.header.frame_id, m.pose.position.x, m.pose.position.y), 10)
     node.create_subscription(PointStamped, "/parking/rl_clicked_point", lambda m: on_rviz_click(m.header.frame_id, m.point.x, m.point.y), 10)
     node.create_timer(1.0, publish_bay_markers)
-    lap_paused = threading.Event()
-
-    def on_lap_control(msg: Any) -> None:
-        cmd = msg.data.strip().upper()
-        if cmd == "PAUSE":
-            lap_paused.set()
-        elif cmd == "RESUME":
-            lap_paused.clear()
-        print(f"[v1.8 MORAI] lap control: {cmd}", flush=True)
-
-    node.create_subscription(String, "/parking/lap_control", on_lap_control, 10)
 
     executor = SingleThreadedExecutor()
     executor.add_node(node)
@@ -688,10 +649,7 @@ def main() -> None:
         p = st_msg.pose.position
         q = st_msg.pose.orientation
         wyaw_meas = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
-        # --pose-shift-right-m: vehicle-frame right is (sin yaw, -cos yaw).
-        wx_park = float(p.x) + math.sin(wyaw_meas) * args.pose_shift_right_m
-        wy_park = float(p.y) - math.cos(wyaw_meas) * args.pose_shift_right_m
-        lx, ly, lth = world_to_lot(wx_park, wy_park, wyaw_meas, world_origin, world_yaw)
+        lx, ly, lth = world_to_lot(float(p.x), float(p.y), wyaw_meas, world_origin, world_yaw)
         spd_raw = float(st_msg.twist.linear.x)
         spd_mps = 0.0 if abs(spd_raw) <= 0.015 else spd_raw
         steer_rad = math.radians(float(tel.get("front_steer_angle_deg_raw", 0.0)))
@@ -744,12 +702,12 @@ def main() -> None:
     wire_max_steer_calibrated = [False]
 
     if not args.preview_only:
-        udp_lease = args.udp_lease.open("a+")
+        udp_lease = Path("/tmp/morai_parking_udp_9093.lock").open("a+")
         fcntl.flock(udp_lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
         sender = FailSafeMoraiUdpSender(
             host="127.0.0.1",
-            port=args.udp_port,
-            max_speed_mps=max(args.max_speed_mps, args.lap_speed_mps) if args.lap else args.max_speed_mps,
+            port=9093,
+            max_speed_mps=args.max_speed_mps,
             wire_max_steer_rad=math.radians(36.25),
         )
 
@@ -822,7 +780,6 @@ def main() -> None:
                                 recover_when_on_boundary=True),
         )
         active_wg = 0
-        fwd_blocked_since: float | None = None
         t0 = time.monotonic()
         while time.monotonic() - t0 < 85.0 and not cancel_current.is_set() and not shutdown_event.is_set():
             ego_st, cur_wg, obs_specs, fb_age, ob_age = read_live_measurement()
@@ -917,89 +874,11 @@ def main() -> None:
                 sender.command(0.0, steer_cmd, want_wg, True)
             else:
                 sender.command(spd_cmd, steer_cmd, want_wg, False)
-            # Nose stuck against a bay/boundary: every forward move is braked. Back out (the same
-            # monitor checks every reverse tick), swinging the nose toward the path, then re-plan.
-            if ebrake and want_wg == 4 and abs(ego_st.v) <= 0.05:
-                if fwd_blocked_since is None:
-                    fwd_blocked_since = time.monotonic()
-                elif time.monotonic() - fwd_blocked_since > 2.0:
-                    # Pick the reverse steer the monitor lets back out furthest (dry run on the map and the
-                    # current obstacles, up to 1.6 m); on a tie prefer the one swinging the nose toward the path.
-                    pref = -math.copysign(1.0, ly_v if abs(ly_v) > 1e-3 else 1.0)
-                    best_free, esc_steer = -1.0, pref * sender.wire_max_steer_rad
-                    for frac in (1.0, 0.5, 0.0, -0.5, -1.0):
-                        cand_steer = pref * frac * sender.wire_max_steer_rad
-                        sim = VehicleState(x=ego_st.x, y=ego_st.y, theta=ego_st.theta, v=0.0, delta=cand_steer, engaged_gear=-1)
-                        free_m = 0.0
-                        while free_m < 1.6:
-                            est_d = OperationalEstimate(
-                                x=sim.x, y=sim.y, theta=sim.theta, v=-0.4, delta=cand_steer,
-                                goal_x=gx, goal_y=gy, goal_theta=gth, target_bay_vertices=bay.vertices.copy(),
-                                target_tracking_valid=True, pos_uncertainty_xy_m=(0.01, 0.01),
-                                heading_uncertainty_rad=math.radians(0.3), uncertainty_valid=True,
-                                uncertainty_within_bounds=True, current_time_s=1.0, last_target_obs_timestamp_s=1.0,
-                                obstacle_loc_timestamp_s=1.0, control_feedback_timestamp_s=1.0,
-                                perceived_obstacle_polygons=tuple(o.vertices for o in obs_specs),
-                            )
-                            if safety_mon.should_emergency_brake(est_d, -0.4, cand_steer, -1, scene_now.map_allowed_region):
-                                break
-                            sim.x -= 0.1 * math.cos(sim.theta)
-                            sim.y -= 0.1 * math.sin(sim.theta)
-                            sim.theta = wrap_angle(sim.theta - 0.1 / vp.wheelbase_m * math.tan(cand_steer))
-                            free_m += 0.1
-                        if free_m > best_free + 0.15:
-                            best_free, esc_steer = free_m, cand_steer
-                    if best_free < 0.3:
-                        set_banner("SAFE_STOP", f"{target_bay_id}: 앞뒤 모두 막힘 - 정지")
-                        return False
-                    if not shift_morai_gear_stopped(2, esc_steer):
-                        set_banner("FAULT", "통로 이동 기어 체결 시간초과")
-                        return False
-                    set_banner("AISLE_APPROACH", f"{target_bay_id}: 앞이 막힘 - 후진으로 빠져나와 다시 계획 ...")
-                    t_settle = time.monotonic() + 2.0  # let the wheels reach the chosen steer before moving
-                    while time.monotonic() < t_settle and not shutdown_event.is_set():
-                        e1, _, _, _, _ = read_live_measurement()
-                        if abs(e1.delta - esc_steer) < math.radians(3.0):
-                            break
-                        sender.command(0.0, esc_steer, 2, True)
-                        time.sleep(0.03)
-                    x0, y0 = ego_st.x, ego_st.y
-                    t_esc = time.monotonic() + 8.0
-                    while time.monotonic() < t_esc and not cancel_current.is_set() and not shutdown_event.is_set():
-                        e2, _, ob2, fb2, oa2 = read_live_measurement()
-                        if math.hypot(e2.x - x0, e2.y - y0) >= 1.6:
-                            break
-                        now2 = time.monotonic() - t0
-                        est2 = OperationalEstimate(
-                            x=e2.x, y=e2.y, theta=e2.theta, v=e2.v, delta=e2.delta,
-                            goal_x=gx, goal_y=gy, goal_theta=gth, target_bay_vertices=bay.vertices.copy(),
-                            target_tracking_valid=True, pos_uncertainty_xy_m=(0.01, 0.01),
-                            heading_uncertainty_rad=math.radians(0.3), uncertainty_valid=True,
-                            uncertainty_within_bounds=True, current_time_s=now2, last_target_obs_timestamp_s=now2,
-                            obstacle_loc_timestamp_s=max(0.0, now2 - oa2),
-                            control_feedback_timestamp_s=max(0.0, now2 - fb2),
-                            perceived_obstacle_polygons=tuple(o.vertices for o in ob2),
-                        )
-                        sc2 = TargetBayCollisionScene(layout, target_bay_id, vp, extra_obstacles=ob2, epsilon_m=1e-6)
-                        if safety_mon.should_emergency_brake(est2, -0.4, esc_steer, -1, sc2.map_allowed_region):
-                            break
-                        sender.command(0.4, esc_steer, 2, False)
-                        time.sleep(0.03)
-                    t_stop = time.monotonic() + 2.5
-                    while time.monotonic() < t_stop and not shutdown_event.is_set():
-                        e3, _, _, _, _ = read_live_measurement()
-                        sender.command(0.0, esc_steer, 2, True)
-                        if abs(e3.v) <= 0.04:
-                            break
-                        time.sleep(0.03)
-                    return "REPLAN"
-            else:
-                fwd_blocked_since = None
             time.sleep(0.03)
         return False
 
     def execute_pure_sac_parking(target_bay_id: str) -> None:
-        """Run closed-loop v1.8 `MoraiOperationalParkingRuntime` (`Model C 3.0M`) in MORAI."""
+        """Run closed-loop v1.8 `MoraiOperationalParkingRuntime` (`Model C 2.0M`) in MORAI."""
         assert sender is not None
         ego_st0, cur_wg0, obs_specs0, _, _ = read_live_measurement()
         bay = layout.get_bay(target_bay_id)
@@ -1053,7 +932,7 @@ def main() -> None:
             ego_st0.engaged_gear = desired_init_eg
             runtime.reset_mission(target_bay_id, initial_state=ego_st0, initial_engaged_gear=desired_init_eg)
 
-        set_banner("PURE_SAC_ACTIVE", f"{target_bay_id}: 순수 강화학습({sac_model.num_timesteps:,} 스텝) 실시간 후진주차 중 (보라색 경로) ...")
+        set_banner("PURE_SAC_ACTIVE", f"{target_bay_id}: 순수 강화학습(Model C 200만 스텝) 실시간 후진주차 중 (보라색 경로) ...")
 
         monitor_region = bay_intrusion_region(runtime.scene, target_bay_id)
         trace_file = (log_dir / f"sac_trial_{target_bay_id}_{int(time.time())}.jsonl").open("w", encoding="utf-8")
@@ -1188,120 +1067,6 @@ def main() -> None:
             if cancel_current.is_set() and sender is not None:
                 sender.disarm_after_brake(wire_gear=1, steer_rad=0.0, hold_s=0.25)
 
-    def execute_search_lap() -> None:
-        """Drive the search lap (D gear, low speed, predictive emergency braking) until done, a bay is picked or shutdown.
-
-        PAUSE (from the parking supervisor when a free bay is seen) brakes to a stop and holds; RESUME goes on.
-        Stale state/obstacle input or a predicted collision / map-boundary violation brakes.
-        """
-        import lot_lap
-
-        assert sender is not None
-        path_w, middle_at = lot_lap.build_lap_path()
-        if lot_lap.load_user_points() is not None:
-            # path drawn in the parking GUI: drive it only if it still passes the GUI's save check
-            problems = lot_lap.check_path(path_w)
-            if problems:
-                print(f"[v1.8 MORAI] user lap path rejected ({len(problems)} problem points): built-in lap used", flush=True)
-                path_w, middle_at = lot_lap.build_lap_path(use_user=False)
-            else:
-                print(f"[v1.8 MORAI] user lap path from {lot_lap.USER_PATH.name} ({len(path_w) * 0.25:.0f} m)", flush=True)
-        path_l = (path_w - world_origin) @ _rotation_2d(world_yaw)
-        fol = lot_lap.LapFollower(path_l, vp.wheelbase_m, sender.wire_max_steer_rad, speed_mps=args.lap_speed_mps)
-        safety_mon = PredictiveSafetyMonitor(
-            vp, SafetyMonitorConfig(enabled=True, safety_margin_m=0.02, reaction_delay_s=0.05, recover_when_on_boundary=True))
-        lap_bay = next(iter(selectable_bays))
-        ego0, _, _, _, _ = read_live_measurement()
-        # join where the road stack stopped: entrance link 041_0 or the east aisle (link 750) next to the
-        # angled bays; the first 40 m never reach the second pass of the ring
-        fol.i = int(np.argmin(np.hypot(path_l[:160, 0] - ego0.x, path_l[:160, 1] - ego0.y)))
-        set_banner("LAP_RUNNING", f"주차장 탐색 주행 시작 ({fol.length:.0f} m, 최고 {args.lap_speed_mps * 3.6:.0f} km/h)")
-        t0 = time.monotonic(); state = "LAP_RUNNING"; blocked_since = None; last_report = 0.
-        while not shutdown_event.is_set():
-            if pending_target_id[0] is not None:
-                break
-            try:
-                ego_st, cur_wg, obs_specs, fb_age, ob_age = read_live_measurement()
-            except Exception as exc:
-                sender.command(0.0, 0.0, 4, True)
-                if state != "LAP_WAIT_INPUT":
-                    state = "LAP_WAIT_INPUT"; set_banner(state, f"입력 대기로 정지: {exc}")
-                time.sleep(0.05)
-                continue
-            if fol.done:
-                break
-            if lap_paused.is_set():
-                sender.command(0.0, ego_st.delta, cur_wg if cur_wg in (2, 4) else 4, True)
-                if state != "LAP_PAUSED":
-                    state = "LAP_PAUSED"; set_banner(state, "빈 칸 확인을 위해 정지")
-                time.sleep(0.03)
-                continue
-            if cur_wg != 4:
-                if not shift_morai_gear_stopped(4, 0.0):
-                    set_banner("FAULT", "탐색 주행 D 기어 체결 시간초과")
-                    return
-                continue
-            spd, steer = fol.command(ego_st.x, ego_st.y, ego_st.theta, ego_st.v)
-            if ob_age > 0.6:
-                ebrake, why = True, "장애물 입력 지연"
-            else:
-                now_t = time.monotonic() - t0
-                bay = layout.get_bay(lap_bay)
-                est = OperationalEstimate(
-                    x=ego_st.x, y=ego_st.y, theta=ego_st.theta, v=ego_st.v, delta=ego_st.delta,
-                    goal_x=0.0, goal_y=0.0, goal_theta=0.0, target_bay_vertices=bay.vertices.copy(),
-                    target_tracking_valid=True, pos_uncertainty_xy_m=(0.01, 0.01),
-                    heading_uncertainty_rad=math.radians(0.3), uncertainty_valid=True, uncertainty_within_bounds=True,
-                    current_time_s=now_t, last_target_obs_timestamp_s=now_t,
-                    obstacle_loc_timestamp_s=max(0.0, now_t - ob_age), control_feedback_timestamp_s=max(0.0, now_t - fb_age),
-                    perceived_obstacle_polygons=tuple(o.vertices for o in obs_specs))
-                scene_now = TargetBayCollisionScene(layout, lap_bay, vp, extra_obstacles=obs_specs, epsilon_m=1e-6)
-                ebrake = safety_mon.should_emergency_brake(est, spd, steer, 1, scene_now.map_allowed_region)
-                why = "충돌/경계 예측"
-            if ebrake:
-                sender.command(0.0, steer, 4, True)
-                blocked_since = blocked_since or time.monotonic()
-                if state != "LAP_BLOCKED" and time.monotonic() - blocked_since > 1.0:
-                    state = "LAP_BLOCKED"; set_banner(state, f"탐색 주행 안전 정지: {why}")
-            else:
-                blocked_since = None
-                sender.command(spd, steer, 4, False)
-                if state != "LAP_RUNNING":
-                    state = "LAP_RUNNING"; set_banner(state, "탐색 주행 재개")
-            if time.monotonic() - last_report > 2.0:
-                last_report = time.monotonic()
-                part = "가운데 통로" if fol.i >= middle_at else "순환로"
-                print(f"[v1.8 MORAI] lap {fol.i * 0.25:.0f}/{fol.length:.0f} m ({part}) v={ego_st.v:.2f}", flush=True)
-            time.sleep(0.03)
-        # come to a full stop so a picked bay can start (the mission loop rejects a moving car)
-        t_stop = time.monotonic() + 4.0
-        while time.monotonic() < t_stop and not shutdown_event.is_set():
-            try:
-                ego_st, cur_wg, _, _, _ = read_live_measurement()
-            except Exception:
-                break
-            sender.command(0.0, ego_st.delta, cur_wg if cur_wg in (2, 4) else 4, True)
-            if abs(ego_st.v) <= 0.04:
-                break
-            time.sleep(0.03)
-        if fol.done:
-            set_banner("LAP_DONE", "주차장 탐색 주행 완료: 빈 칸 선택 대기")
-
-    if args.lap and sender is not None:
-        try:
-            t_wait = time.monotonic() + 4.0
-            while True:   # first fresh measurement, as for a parking target
-                try:
-                    _, cur_wg, _, _, _ = read_live_measurement(); break
-                except Exception:
-                    if time.monotonic() >= t_wait: raise
-                    time.sleep(0.05)
-            calibrate_steer_scale_while_stopped(cur_wg)
-            execute_search_lap()
-        except Exception as exc:
-            sender.disarm_after_brake(wire_gear=1, steer_rad=0.0, hold_s=0.3)
-            set_banner("ERROR", f"탐색 주행 오류: {exc}")
-
     try:
         while not shutdown_event.is_set():
             target_id: str | None = None
@@ -1382,87 +1147,17 @@ def main() -> None:
 
                 calibrate_steer_scale_while_stopped(cur_wg)
 
-                if not direct_ok and not args.pure_sac_only:
-                    # The learned policy only starts from a pose its 2D preview accepts. Drive the aisle
-                    # approach (re-planned from where the car stopped, at most 3 tries) until it does.
-                    sac_ready = False
-                    app_failed = False
-                    if handoff_state is None or len(approach_poses) < 2:
-                        handoff_state = None
-                        # No approach from here (e.g. stopped across the bay, right in front of it). SAC may
-                        # already start here (only the 7.2 m pre-check said no); otherwise drive straight
-                        # ahead or back first to a pose that has an approach (or where SAC starts).
-                        scene_rp = TargetBayCollisionScene(layout, target_id, vp, extra_obstacles=obs_specs, epsilon_m=1e-6)
-                        for shift_m in (0.0, 3.0, -3.0, 5.0, -5.0, 7.0):
-                            vst = VehicleState(x=ego_st.x + shift_m * math.cos(ego_st.theta),
-                                               y=ego_st.y + shift_m * math.sin(ego_st.theta),
-                                               theta=ego_st.theta, v=0.0, delta=0.0, engaged_gear=1)
-                            sweep = shapely.union_all([shapely.Polygon(body_polygon(VehicleState(
-                                x=ego_st.x + f * shift_m * math.cos(ego_st.theta), y=ego_st.y + f * shift_m * math.sin(ego_st.theta),
-                                theta=ego_st.theta, v=0.0, delta=0.0, engaged_gear=1), vp)) for f in np.linspace(0.0, 1.0, 7)])
-                            if shift_m != 0.0 and not shapely.covers(scene_rp.map_allowed_region, sweep):
-                                continue
-                            v_ok, _, v_preview = simulate_pure_sac_2d(sac_model, cfg, target_id, vst, extra_obstacles=(), max_steps=400)
-                            if shift_m == 0.0:
-                                if v_ok:
-                                    sac_ready = True
-                                    publish_world_paths([], v_preview)
-                                    break
-                                continue
-                            v_plan = None if v_ok else plan_aisle_approach_if_needed(
-                                sac_model, cfg, layout, vp, target_id, vst, obs_specs)
-                            if v_ok or v_plan is not None:
-                                print(f"[v1.8 MORAI] no approach from the stop pose: straight {shift_m:+.0f} m first", flush=True)
-                                approach_poses = [(ego_st.x, ego_st.y, ego_st.theta), (vst.x, vst.y, vst.theta)]
-                                handoff_state = vst
-                                publish_world_paths(approach_poses, [])
-                                break
-                    for app_try in range(0 if sac_ready else 4):
-                        if handoff_state is None or len(approach_poses) < 2:
-                            break
-                        ok_app = execute_aisle_approach(target_id, approach_poses, handoff_state)
-                        if ok_app == "REPLAN" and not cancel_current.is_set():
-                            ego_after, _, obs_after, _, _ = read_live_measurement()
-                            # After backing out, the learned policy may already park from here (no 7.2 m gate).
-                            esc_ok, esc_outcome, esc_preview = simulate_pure_sac_2d(
-                                sac_model, cfg, target_id, ego_after, extra_obstacles=(), max_steps=400)
-                            print(f"[v1.8 MORAI] backed out to ({ego_after.x:.2f},{ego_after.y:.2f},"
-                                  f"{math.degrees(ego_after.theta):.0f}deg), SAC preview {esc_outcome}", flush=True)
-                            if esc_ok:
-                                sac_ready = True
-                                publish_world_paths([], esc_preview)
-                                break
-                            planned = plan_aisle_approach_if_needed(
-                                sac_model, cfg, layout, vp, target_id, ego_after, obs_after)
-                            approach_poses, handoff_state = ([], None) if planned is None else planned[:2]
-                            if planned is not None:
-                                publish_world_paths(approach_poses, planned[2])
-                            continue
-                        if not ok_app or cancel_current.is_set():
-                            app_failed = True
-                            break
-                        ego_after, _, obs_after, _, _ = read_live_measurement()
-                        sac_ok_live, sac_live_outcome, sac_live_preview = simulate_pure_sac_2d(
-                            sac_model, cfg, target_id, ego_after, extra_obstacles=(), max_steps=300)
-                        print(f"[v1.8 MORAI] handoff try {app_try + 1}: stopped at ({ego_after.x:.2f},{ego_after.y:.2f},"
-                              f"{math.degrees(ego_after.theta):.0f}deg), planned ({handoff_state.x:.2f},{handoff_state.y:.2f},"
-                              f"{math.degrees(handoff_state.theta):.0f}deg), SAC preview {sac_live_outcome}", flush=True)
-                        if sac_ok_live:
-                            sac_ready = True
-                            publish_world_paths([], sac_live_preview)
-                            break
-                        set_banner("AISLE_APPROACH", f"{target_id}: 도착 자세가 학습 범위 밖 ({sac_live_outcome}) - 통로 접근 다시 계획 중 ...")
-                        planned = plan_aisle_approach_if_needed(
-                            sac_model, cfg, layout, vp, target_id, ego_after, obs_after, min_handoff_dist_m=2.5)
-                        approach_poses, handoff_state = ([], None) if planned is None else planned[:2]
-                        if planned is not None:
-                            publish_world_paths(approach_poses, planned[2])
-                    if not sac_ready:
+                if handoff_state is not None and len(approach_poses) >= 2 and not direct_ok and not args.pure_sac_only:
+                    ok_app = execute_aisle_approach(target_id, approach_poses, handoff_state)
+                    if not ok_app or cancel_current.is_set():
                         if not cancel_current.is_set():
-                            set_banner("SAFE_STOP", f"{target_id}: 통로 접근 중 안전 정지" if app_failed else
-                                       f"{target_id}: 학습된 주차를 시작할 수 있는 자세로 못 옴 - 정지 (다른 칸을 고르거나 차를 옮겨 주세요)")
+                            set_banner("SAFE_STOP", f"{target_id}: 통로 접근 중 안전 정지")
                         active_target_id[0] = None
                         continue
+                    # Re-preview Pure SAC from actual stopped handoff pose (<0.08s)
+                    ego_after, _, _, _, _ = read_live_measurement()
+                    _, _, sac_live_preview = simulate_pure_sac_2d(sac_model, cfg, target_id, ego_after, extra_obstacles=(), max_steps=260)
+                    publish_world_paths([], sac_live_preview)
 
                 if not cancel_current.is_set() and not shutdown_event.is_set():
                     execute_pure_sac_parking(target_id)
@@ -1473,7 +1168,7 @@ def main() -> None:
                 set_banner("ERROR", f"{target_id} 실행 오류: {exc}")
             finally:
                 active_target_id[0] = None
-                if (args.target is not None and args.one_shot) or args.lap:
+                if args.target is not None and args.one_shot:
                     break
     finally:
         if sender is not None:
