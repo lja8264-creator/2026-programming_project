@@ -1,0 +1,89 @@
+lidar_obstacle_detector:
+  ros__parameters:
+    input_topic: /velodyne_points
+    target_frame: base_link
+    process_hz: 10.0
+    deskew_enabled: true
+    # MORAI emits unique poses about every 0.12-0.21s under rendering load.
+    # Interpolate between real observations only; never extrapolate. This
+    # remains below the independent 0.3s vehicle / 0.5s scan freshness guards.
+    deskew_max_pose_gap_s: 0.25
+    stale_timeout: 0.5
+    x_min: -35.0
+    x_max: 50.0
+    y_min: -20.0
+    y_max: 20.0
+    z_min: -2.0
+    z_max: 3.5
+    # Initial Ioniq body envelope, relative to the vehicle reference frame.
+    # Adjust these bounds for the actual vehicle's reference point and body.
+    body_x_min: -1.2
+    body_x_max: 3.5
+    body_y_min: -1.05
+    body_y_max: 1.05
+    body_z_min: -0.5
+    body_z_max: 2.0
+    voxel_size: 0.15
+    # Road fitted near z=-0.5m in the active vehicle frame (not sensor height).
+    ground_z: -0.5
+    ground_height_tolerance: 0.6
+    ground_max_tilt_deg: 15.0
+    ground_distance: 0.12
+    # Anchor the road to supported returns just ahead of this vehicle. A dense
+    # lower roadside ditch must not replace the visible driving surface.
+    # The fitted intercept must agree with ground_z within ground_distance;
+    # insufficient/occluded support uses the original global fallback.
+    ground_anchor_enabled: true
+    ground_anchor_x_max: 10.0
+    ground_anchor_half_width: 3.5
+    min_ground_points: 50
+    min_ground_ratio: 0.1
+    ransac_iterations: 60
+    min_obstacle_height: 0.15
+    max_obstacle_height: 3.0
+    cluster_tolerance: 0.6
+    cluster_vertical_gap: 0.8
+    separate_low_surfaces: true
+    cluster_xy_only: true
+    split_large_clusters: true
+    max_box_extent: 8.0
+    low_surface_max_height: 0.35
+    low_surface_max_thickness: 0.20
+    low_surface_min_length: 0.4
+    adaptive_clustering: true
+    adaptive_start_distance: 20.0
+    adaptive_full_distance: 40.0
+    far_cluster_tolerance: 0.95
+    far_vertical_gap: 1.4
+    far_min_cluster_points: 4
+    # Preserve compact elevated vertical columns after their ground returns
+    # are removed, without accepting flat or horizontal two-point noise.
+    retain_vertical_pairs: true
+    sparse_far_distance: 35.0
+    sparse_far_min_cluster_points: 3
+    min_cluster_points: 6
+    max_cluster_points: 20000
+    max_input_points: 200000
+    max_processing_points: 20000
+    max_objects: 100
+    neighbor_budget: 1000000
+map_obstacle_view:
+  ros__parameters:
+    show_occupancy_outline: false
+    tracking_enabled: true
+    show_labels: true
+    show_predictions: true
+    prediction_horizon: 1.5
+    prediction_step: 0.15
+    confirmation_frames: 2
+    track_max_age: 0.35
+    display_max_age: 0.35
+    association_distance: 1.8
+    structure_outlines: true
+    suppress_low_surfaces: true
+    # Display-only low planar patch ceiling in base_link (road near -0.5m).
+    ground_surface_max_z: 0.1
+    # Route-based hiding is disabled; display observed walls regardless of route.
+    hide_offroute_structures: false
+    # Vehicle half-width plus display margin, measured from route centerline.
+    route_corridor_half_width: 2.0

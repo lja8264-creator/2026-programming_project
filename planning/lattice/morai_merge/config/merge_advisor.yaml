@@ -1,0 +1,45 @@
+merge_advisor:
+  ros__parameters:
+    state_timeout_s: 0.5
+    margin: 0.08
+    retain_ordinary_lattice_geometry: true
+    frame_id: mgeo_local
+    cruise_mps: 16.666666666666668
+    minimum_gap_m: 1.5
+    front_headway_s: 0.0
+    rear_headway_s: 0.0
+    front_ttc_s: 1.3
+    rear_ttc_s: 1.5
+    change_time_s: 3.4
+    speed_match_mps: 5.0
+    minimum_acceleration_distance_m: 0.0
+    end_buffer_m: 2.5
+    maximum_mainline_speed_mps: 25.0
+    confirm_s: 0.0
+    confirm_scans: 1
+    gap_wait_preview_s: 8.0
+    gap_wait_speed_reduction_mps: 3.0
+    gap_wait_deceleration_mps2: 0.6
+    gap_wait_acceleration_mps2: 2.0
+    gap_wait_plan_hold_s: 0.6
+    merge_local_horizon_m: 100.0
+    single_accident_lane_enabled: true
+    accident_observe_s: 0.0
+    merge_dynamic_policy_enabled: true
+    merge_global_reference_enabled: true
+    # 2026-12-17: build the committed merge reference + road in a spawn worker process instead of a
+    # thread; the thread shared the GIL with the tick and stalled the vehicle state ('Vehicle state
+    # stale' 0.1-1.5 s after 13 of 15 commits in drive_044212).
+    merge_reference_process_enabled: true
+    avoidance_global_replan_enabled: true
+    avoidance_obstacle_end_rejoin_enabled: true
+    execution_path_color_authority: true
+    merge_rear_corridor_yield_enabled: true
+    merge_ramp_speed_matching_enabled: true
+    # Tactical rear lookahead covering full lateral merge entry time.
+    merge_rear_prediction_horizon_s: 2.5
+    merge_follow_gap_m: 1.4
+    # Simulator-only supplemental Object Info. Lidar occupancy remains required.
+    simulator_objects_enabled: true
+    simulator_object_port: 7505
+    simulator_object_peer_port: 7605

@@ -1,0 +1,27 @@
+traffic_light_fsm:
+  ros__parameters:
+    # Camera detections only; no simulator signal-state fallback.
+    signal_source: camera
+    simulator_traffic_port: 7502
+    # Runtime three-lamp heads have no left-arrow lamp. Simulation policy only.
+    simulator_three_lamp_left_on_green: false
+    # Camera left turns: a plain green (no red/yellow) also permits the left;
+    # a confirmed arrow survives detector green/arrow flicker for 2 s.
+    left_turn_on_green: true
+    left_arrow_hold_s: 2.0
+    camera_xyz_m: [1.776, -0.025, 1.094]
+    camera_rpy_deg: [0.0, 0.0, 0.0]
+    camera_width: 1920
+    camera_height: 1080
+    camera_horizontal_fov_deg: 90.0
+    camera_frame: camera5_link
+    front_m: 3.5
+    stop_margin_m: 1.0
+    deceleration_mps2: 1.0
+    response_s: 0.5
+    approach_m: 130.0
+    signal_timeout_s: 0.5
+    minimum_confidence: 0.5
+    signal_height_uncertainty_m: 1.5
+    green_confirm_s: 0.15
+    green_confirm_frames: 2

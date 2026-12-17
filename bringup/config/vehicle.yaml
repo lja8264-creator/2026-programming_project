@@ -1,0 +1,38 @@
+# KATRI snapshot and previously supplied simulator origin both use
+# (302459.942, 4122635.537, 28.991), so the configured translation is zero.
+# Check origin/axes before using a different map. Parameters are read-only at runtime.
+vehicle_state_publisher:
+  ros__parameters:
+    frame_id: mgeo_local
+    child_frame_id: base_link
+    # Poll real packets promptly; observation timestamps are never fabricated.
+    receive_period_s: 0.005
+    offset_x: 0.0
+    offset_y: 0.0
+    offset_z: 0.0
+    yaw_offset_deg: 0.0
+    stale_timeout: 0.3
+    publish_tf: false
+vehicle_command_bridge:
+  ros__parameters:
+    continuous_polygon_sweep: true
+    sim_ip: 127.0.0.1
+    command_port: 9093
+    max_speed_kmh: 30.0
+    max_steer_deg: 36.25
+    steer_sign: -1
+    stale_timeout: 0.3
+    safety_reaction_s: 0.35
+    safety_deceleration_mps2: 2.0
+    safety_clearance_m: 1.5
+path_tracker:
+  ros__parameters:
+    wheelbase: 2.7
+    max_steer_deg: 36.25
+    steering_command_limit: 1.0
+    steering_rate_per_second: 0.7
+    front: 3.5
+    rear: 1.2
+    half_width: 1.00
+    max_speed_kmh: 30.0
+    corner_speed_kmh: 30.0

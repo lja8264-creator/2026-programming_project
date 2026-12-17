@@ -1,0 +1,38 @@
+{
+  "name": "katri_tunnel_1",
+  "frame": "mgeo_local",
+  "entrance": [
+    165.9,
+    1021.6
+  ],
+  "exit": [
+    61.0,
+    963.8
+  ],
+  "length_m": 119.8,
+  "portal_margin_m": 2.0,
+  "half_width_m": 7.0,
+  "links": [
+    "A219BS010378 (entrance->exit)",
+    "LN000017 (exit->entrance)"
+  ],
+  "polygon": [
+    [
+      171.03,
+      1016.43
+    ],
+    [
+      62.63,
+      956.7
+    ],
+    [
+      55.87,
+      968.97
+    ],
+    [
+      164.27,
+      1028.7
+    ]
+  ],
+  "source": "RViz Publish Point clicks 2026-12-15 16:02 (verification/tunnel_zone/clicks.jsonl)"
+}

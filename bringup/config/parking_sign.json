@@ -1,0 +1,6 @@
+{
+  "name": "parking_sign_main_lot",
+  "frame": "mgeo_local",
+  "xy": [1.845, 1071.658],
+  "source": "RViz Publish Point click 2026-12-15 17:05:31 (verification/tunnel_zone/clicks.jsonl)"
+}
