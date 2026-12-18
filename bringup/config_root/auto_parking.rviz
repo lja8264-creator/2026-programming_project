@@ -1,0 +1,177 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: mgeo_local
+    Background Color: 25; 28; 34
+    Frame Rate: 20
+  Displays:
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Raw LiDAR (includes sidewalks)
+      Enabled: false
+      Topic:
+        Value: /velodyne_points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+      Size (Pixels): 2
+      Size (m): 0.035
+      Style: Points
+      Color Transformer: AxisColor
+      Axis: Z
+      Alpha: 0.65
+      Decay Time: 0
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Obstacle candidate points (optional)
+      Enabled: false
+      Topic:
+        Value: /lidar/obstacle_points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 255; 90; 30
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Road surface (display width)
+      Enabled: true
+      Topic:
+        Value: /mgeo/road_surface
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/MarkerArray
+      Name: MGeo XYZ lane boundaries
+      Enabled: true
+      Topic:
+        Value: /mgeo/lane_boundaries
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Road centerlines
+      Enabled: false
+      Topic:
+        Value: /mgeo/road_centerlines
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Detected obstacles (map frame)
+      Enabled: true
+      Topic:
+        Value: /map_scene/obstacles
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Current vehicle
+      Enabled: true
+      Topic:
+        Value: /map_scene/vehicle
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Dijkstra planned route
+      Enabled: true
+      Topic:
+        Value: /mgeo/planned_path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Color: 0; 255; 0
+      Line Style: Billboards
+      Line Width: 0.4
+    - Class: rviz_default_plugins/Path
+      Name: Selected stage 1 path (optional; marker preserves safety color)
+      Enabled: false
+      Topic:
+        Value: /planning/lattice_selected
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Color: 25; 100; 255
+      Line Style: Billboards
+      Line Width: 0.22
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Stage 1 lattice (yellow clear, red detected obstacle, blue selected avoidance)
+      Enabled: false
+      Topic:
+        Value: /planning/lattice_candidates
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/PoseArray
+      Name: Selected waypoints (ordered)
+      Enabled: true
+      Topic:
+        Value: /mgeo/waypoints
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        Depth: 1
+      Color: 255; 120; 0
+      Shape: Arrow (Flat)
+      Arrow Length: 3
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Parking entrance and mode
+      Enabled: true
+      Topic:
+        Value: /parking/mission_markers
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Map
+      Name: Parking observed free space
+      Enabled: false
+      Alpha: 0.35
+      Topic:
+        Value: /parking/local_grid
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Path
+      Name: Parking path
+      Enabled: true
+      Topic:
+        Value: /parking/path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Color: 255; 50; 255
+      Line Width: 0.15
+    - Class: rviz_default_plugins/MarkerArray
+      Name: MGeo parking AREA boundaries (cyan outlines)
+      Enabled: false
+      Topic:
+        Value: /mgeo/parking_spaces
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Topdown parking layout (white bays, amber hatching)
+      Enabled: true
+      Topic:
+        Value: /parking/paint_map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Parking aisle centerline (blue)
+      Enabled: true
+      Topic:
+        Value: /parking/search_corridor
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Color: 60; 140; 255
+      Line Width: 0.08
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: 3D follow vehicle
+      Target Frame: base_link
+      Distance: 65
+      Pitch: 0.7
+      Yaw: 3.9
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetGoal
+      Topic: /parking/entrance_pose
+Window Geometry:
+  Width: 1280
+  Height: 850

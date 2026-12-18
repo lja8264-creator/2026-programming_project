@@ -8,7 +8,7 @@
 
 ### 담당 시나리오 (3개)
 1. **LiDAR 3D 점군 처리 및 동적 객체 추적**
-2. **카메라 기반 신호등(6클래스)·표지판(`speed_110`, `parking`) 인식**
+2. **카메라 기반 신호등(6클래스)·표지판(`speed_110`, `parking`) 인식 및 주차 UI (`parking_gui.py`)**
 3. **터널 GPS 음영 대응 측위(GNSS+IMU/DR) 및 터널 BEV 차선 인식**
 
 ### 분류 대상 파일 (`morai_ws` 기준)
@@ -18,9 +18,10 @@
   - `morai_lidar_perception/obstacle_tracking.py`, `heading_confidence.py`, `canonical_occupancy.py`, `road_mask.py` (객체 추적 및 점유 생성)
   - `morai_lidar_perception/map_obstacle_view.py`, `obstacle_display.py` (RViz 시각화)
   - `config/lidar.yaml`, `launch/lidar.launch.py`
-- **`src/morai_vehicle_interface/morai_vehicle_interface/`** (측위/상태 수신)
+- **`src/morai_vehicle_interface/morai_vehicle_interface/` & `src/vehicle_state_interface_msgs/`** (측위/상태 수신 및 메시지)
   - `gnss_localizer.py` (GNSS+IMU 퓨전, 터널 음영 구간 Dead Reckoning 및 출구 재고정)
   - `vehicle_state_publisher.py`, `vehicle_state_subscriber.py`, `vehicle_state_node.py`
+  - `vehicle_state_interface_msgs/` (ROS 2 상태/명령 메시지 정의)
 - **`src/morai_camera/morai_camera/`** (카메라 검출/측위 파트)
   - `camera_receiver.py`, `traffic_detector.py`, `traffic_overlay.py`
   - `lane_core.py`, `lane_detector.py`, `lane_projection.py`, `lane_roi.py`
@@ -29,8 +30,10 @@
 - **`experiments/camera1_center_follow/`** (터널 BEV 차선 인식 파트)
   - `camera5_receiver.py`, `camera5_share.py`, `camera5_node.py`, `camera5_detector.py`, `camera5_projection.py`
   - `bev_display.py`, `far_detector.py`, `far_node.py`, `lane_metrics.py`, `far_camera.launch.py`
-- **`external/MORAI_LABELING_FINAL/`**
-  - `LABELING_FINAL.py` 및 `models/` (YOLO 신호등·표지판 인식)
+- **`external/MORAI_LABELING_FINAL/` & `src/morai_traffic_light/`**
+  - `LABELING_FINAL.py` (YOLO 신호등·표지판 인식) 및 `morai_traffic_light/`
+- **`rear_parking/tools/` (주차 UI 파트 → `perception/parking_ui/`)**
+  - `parking_gui.py`, `lot_lap.py`, `lap_path_user.json`
 
 ---
 
@@ -55,8 +58,8 @@
   - `config/merge_advisor.yaml`, `launch/merge_advisor.launch.py`
 - **`src/morai_camera/morai_camera/`** (주차 미션 계획 파트)
   - `parking_mission_node.py`, `parking_mission_core.py`, `parking_planner.py`, `parking_selection.py`, `parking_search.py`, `parking_corridor.py`, `parking_entry.py`, `parking_rejoin.py`, `parking_trajectory.py`, `parking_core.py`, `parking_transport.py`
-- **`rear_parking/tools/`** (주차 미션 전환/UI)
-  - `parking_supervisor.py`, `parking_gui.py`, `lot_lap.py`
+- **`rear_parking/tools/`** (주차 미션 전환)
+  - `parking_supervisor.py`
 
 ---
 
@@ -79,7 +82,9 @@
   - `tunnel_lane_mux.py`, `core.py`, `app.py`, `runner.py`, `stability.py`
 - **`rear_parking/`** (`v1.8 Pure SAC` 후진주차 학습 및 실시간 제어)
   - `src/parking_rl/` 전체 (`reverse_entry_progress.py` 등 관측·PBRS 보상·SAC 정책·환경)
-  - `tools/run_morai_v18_sac.py` 및 학습/평가 스크립트
+  - `tools/run_morai_v18_sac.py` 및 학습/평가 보조 스크립트 전체(`parking_rl/tools/`)
+- **`tools/` (`control/tools/`)**
+  - `recording_cpu_budget.py` 등 실행 보조 유틸
 
 ---
 

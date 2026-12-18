@@ -1,0 +1,66 @@
+{
+  "frame_id": "mgeo_local",
+  "sensor_file": "/home/a/Applications/MORAI/MoraiLauncher_Lin/MoraiLauncher_Lin_Data/SaveFile/Sensor/26.R1.H3/SensorInfo_2016_Hyundai_Ioniq.json",
+  "entrance_file": "~/.ros/morai_parking/entrance.json",
+  "calibration_file": "~/.ros/morai_parking/camera_calibration.json",
+  "use_simulator_sensor_preset": true,
+  "entrance_radius_m": 3.0,
+  "navigate_to_entrance": true,
+  "vehicle": {
+    "wheelbase": 2.7,
+    "front": 3.58,
+    "rear": 0.89,
+    "half_width": 0.91,
+    "max_steer": 0.6326818538479445,
+    "margin": 0.15
+  },
+  "parking_space_mode": "camera_markings",
+  "search": {
+    "radius_m": 60.0,
+    "max_distance_m": 200.0,
+    "max_duration_s": 300.0,
+    "step_m": 4.0,
+    "speed_mps": 2.2222222222222223,
+    "confirmations": 3,
+    "observation_gap_s": 0.8,
+    "bay_length_m": 5.5,
+    "bay_width_m": 2.8,
+    "candidate_limit": 4,
+    "allowed_polygon": []
+  },
+  "resume_saved_entrance": false,
+  "entry_handover": {
+    "max_gap_m": 15.0,
+    "takeover_remaining_m": 6.0,
+    "inside_m": 2.0,
+    "speed_mps": 2.2222222222222223,
+    "approach_radius_m": 15.0
+  },
+  "parking_max_speed_kmh": 5.0,
+  "mobile_search": true,
+  "minimum_interior_progress_m": 8.0,
+  "interior_search_direction": "straight",
+  "parking_map_id": 1,
+  "show_live_parking_markings": true,
+  "preferred_parking_kind": "standard_angled",
+  "planning_steer_fraction": 0.85,
+  "follow_parking_corridor": true,
+  "use_parking_road_follower": true,
+  "dedicated_parking_stack": true,
+  "use_candidate_paths": false,
+  "parking_grid": {
+    "resolution_m": 0.1,
+    "obstacle_padding_m": 0.1,
+    "occlusion_clearance_m": 0.1,
+    "obstacle_ray_carving": true
+  },
+  "auto_search_inside_lot": true,
+  "parking_excluded_camera_ids": [
+    5
+  ],
+  "camera_reference_ground_plane": [
+    0.0,
+    0.0,
+    -0.4
+  ]
+}

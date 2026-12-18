@@ -1,0 +1,29 @@
+{
+  "saved_utc_time": "2025-07-21 09:44:01.264006",
+  "mgeo_file_hash": "{'crosswalk_set.json': 'f4d88ec7abcc821d648d81325714cb48a41267c46f6ae44a7d535654110b1321', 'intersection_controller_data.json': 'b7945bd3ca39333eebe568ce73b27154a59d0e3cbd34d7b1e90dcf595fb0be84', 'intersection_controller_set.json': '76d4daa7f8a007138624d0159c3f5793e3297c8a4f2f2df00dd6927c38579ae1', 'junction_group_set.json': '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945', 'junction_set.json': '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945', 'lane_boundary_set.json': 'b61ed0bdb50fbf4b56391143df705064a0cb01efdea9141c203fedc5049d51b2', 'lane_node_set.json': '402a41b1972be4abf63580d02cda482337421123c59bf2051fe4bc7356dd3e0b', 'link_set.json': '656c35c4fc9db53589ec74b7120fc92c485b2b13e56160b06e33ce1bacefda06', 'node_set.json': 'c7b023173b4eaaeae51d803797e5aadc4470ccd0178e04329947f389a0ce5cdf', 'object_set.json': '7d6b8ac26d8e4d5ee3d5671e158a96aa85f77ef5592fb9f6c9de3b4abd6f3783', 'parking_space_set.json': 'e656c339bf1d11331d2d7e2b4b7be2c6a6ff086068e9a93b364d8da8a351d7a5', 'road_polygon_set.json': '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945', 'road_set.json': '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945', 'singlecrosswalk_set.json': '89a6e6363035d46e037155c2942a6c354dc5dca134ca555e968b2a3965ae99fa', 'surface_marking_set.json': '06df737c0a3a567c334665ea1c47a72df4d0067baac1a260c304d0f84d808a13', 'synced_traffic_light_set.json': '3f1ce71c25eabfea2691c0b9fbce8069d9be61288db225bb29dc6b2e23731c30', 'traffic_light_set.json': 'f2563667cd697b2296a93e3b0dc617323fb10c7de098871306475cd4f3fdfc40', 'traffic_sign_set.json': 'd3f9fe35a9c61ea3b68fabf024a592ff54a3c7453e382e9a01b9b49f7ac69035'}",
+  "maj_ver": 3,
+  "min_ver": 1,
+  "global_coordinate_system": "+proj=utm +zone=52 +datum=WGS84 +units=m +no_defs",
+  "workspace_coordinate_system": "+proj=utm +zone=52 +datum=WGS84 +units=m +no_defs",
+  "local_origin_in_global": [
+    302459.942,
+    4122635.537,
+    28.991
+  ],
+  "workspace_origin": [
+    72.0,
+    1490.0,
+    -266.0
+  ],
+  "lane_change_link_included": true,
+  "traffic_dir": "",
+  "country": "",
+  "road_type": "",
+  "road_type_def": "",
+  "data_source": "\uc6e8\uc774\uc988\uc6d0",
+  "east_grids": [],
+  "west_grids": [],
+  "south_grids": [],
+  "north_grids": [],
+  "license": "MORAI"
+}

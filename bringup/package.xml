@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>morai_bringup</name>
+  <version>0.1.0</version>
+  <description>Migrated MORAI ROS 2 components</description>
+  <maintainer email="a@todo.todo">a</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>morai_camera</exec_depend>
+  <exec_depend>morai_navigation</exec_depend>
+  <exec_depend>morai_merge</exec_depend>
+  <exec_depend>morai_vehicle_interface</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+  <exec_depend>morai_lidar_perception</exec_depend>
+</package>

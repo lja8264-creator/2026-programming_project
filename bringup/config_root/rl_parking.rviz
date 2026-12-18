@@ -1,0 +1,83 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Fixed Frame: mgeo_local
+    Background Color: 25; 28; 34
+    Frame Rate: 20
+  Displays:
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Road surface (display width)
+    Enabled: true
+    Topic:
+      Value: /mgeo/road_surface
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+  - Class: rviz_default_plugins/MarkerArray
+    Name: MGeo XYZ lane boundaries
+    Enabled: true
+    Topic:
+      Value: /mgeo/lane_boundaries
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Topdown parking layout (white bays, amber hatching)
+    Enabled: true
+    Topic:
+      Value: /parking/paint_map
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Parking bays (cyan target, green selected, orange no aisle, red no fit, purple special, gray area)
+    Enabled: true
+    Topic:
+      Value: /parking/rl_bays
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+  - Class: rviz_default_plugins/Path
+    Name: Algorithm positioning only (blue)
+    Enabled: true
+    Topic:
+      Value: /parking/rl_path
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+    Color: 40; 150; 255
+    Line Width: 0.12
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Current vehicle
+    Enabled: true
+    Topic:
+      Value: /map_scene/vehicle
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+  - Class: rviz_default_plugins/Path
+    Name: PPO predicted parking (purple)
+    Enabled: true
+    Topic:
+      Value: /parking/rl_ppo_prediction
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+    Color: 230; 70; 240
+    Line Width: 0.15
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Parking bay picker
+      Target Frame: mgeo_local
+      Scale: 12.0
+      Angle: 0.0
+      X: 10.0
+      Y: 1045.0
+      Near Clip Distance: 0.01
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/SetGoal
+    Topic: /parking/rl_goal
+Window Geometry:
+  Width: 1280
+  Height: 850

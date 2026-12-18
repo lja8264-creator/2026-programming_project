@@ -1,0 +1,4435 @@
+{
+  "schema_version": 1,
+  "frame_id": "mgeo_local",
+  "map_id": 1,
+  "source": "USER_TOPDOWN_MANUAL_TRACE_NOT_PARKING_PERMISSION",
+  "image_size_px": [
+    817,
+    601
+  ],
+  "control_regions": {
+    "A5256W000005": [
+      [
+        180,
+        45
+      ],
+      [
+        180,
+        20
+      ],
+      [
+        508,
+        22
+      ],
+      [
+        508,
+        49
+      ]
+    ],
+    "A5256W000007": [
+      [
+        122,
+        127
+      ],
+      [
+        121,
+        184
+      ],
+      [
+        66,
+        183
+      ],
+      [
+        67,
+        126
+      ]
+    ],
+    "A5256W000008": [
+      [
+        121,
+        207
+      ],
+      [
+        121,
+        236
+      ],
+      [
+        64,
+        236
+      ],
+      [
+        64,
+        206
+      ]
+    ],
+    "A5256W000011": [
+      [
+        535,
+        135
+      ],
+      [
+        589,
+        135
+      ],
+      [
+        589,
+        192
+      ],
+      [
+        535,
+        192
+      ]
+    ],
+    "A5256W000013": [
+      [
+        535,
+        390
+      ],
+      [
+        589,
+        390
+      ],
+      [
+        589,
+        447
+      ],
+      [
+        535,
+        447
+      ]
+    ],
+    "A5256W000014": [
+      [
+        676,
+        328
+      ],
+      [
+        535,
+        327
+      ],
+      [
+        535,
+        302
+      ],
+      [
+        676,
+        302
+      ]
+    ],
+    "A5256W000015": [
+      [
+        677,
+        279
+      ],
+      [
+        536,
+        278
+      ],
+      [
+        536,
+        253
+      ],
+      [
+        677,
+        253
+      ]
+    ],
+    "A5256W000016": [
+      [
+        373,
+        515
+      ],
+      [
+        371,
+        571
+      ],
+      [
+        219,
+        570
+      ],
+      [
+        220,
+        512
+      ]
+    ]
+  },
+  "control_inliers": 27,
+  "control_total": 32,
+  "control_inlier_rms_px": 1.1497860157829214,
+  "world_to_pixel": [
+    [
+      18.556895119652022,
+      -9.703476788758215,
+      10412.59596141607
+    ],
+    [
+      -9.834663777829666,
+      -18.240496295405094,
+      19673.49224161858
+    ],
+    [
+      -2.5730740458105434e-05,
+      0.0008188756194608782,
+      1.0
+    ]
+  ],
+  "pixel_to_world": [
+    [
+      0.04206012966768322,
+      -0.022321572115387614,
+      1.1881395184533754
+    ],
+    [
+      -0.011422082200009008,
+      -0.023049769604735242,
+      572.4029904766307
+    ],
+    [
+      1.043550291717886e-05,
+      1.830054378479017e-05,
+      0.5313037183017673
+    ]
+  ],
+  "polylines": [
+    {
+      "name": "north_strip",
+      "pixel_points": [
+        [
+          180,
+          20
+        ],
+        [
+          508,
+          22
+        ],
+        [
+          508,
+          49
+        ],
+        [
+          180,
+          45
+        ],
+        [
+          180,
+          20
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "north_divider_0",
+      "pixel_points": [
+        [
+          238,
+          20
+        ],
+        [
+          238,
+          46
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "north_divider_1",
+      "pixel_points": [
+        [
+          306,
+          21
+        ],
+        [
+          306,
+          47
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "north_divider_2",
+      "pixel_points": [
+        [
+          373,
+          21
+        ],
+        [
+          373,
+          48
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "north_divider_3",
+      "pixel_points": [
+        [
+          441,
+          22
+        ],
+        [
+          441,
+          49
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_upper_pair",
+      "pixel_points": [
+        [
+          67,
+          126
+        ],
+        [
+          122,
+          127
+        ],
+        [
+          121,
+          184
+        ],
+        [
+          66,
+          183
+        ],
+        [
+          67,
+          126
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_upper_divider",
+      "pixel_points": [
+        [
+          67,
+          155
+        ],
+        [
+          121,
+          156
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_single",
+      "pixel_points": [
+        [
+          64,
+          206
+        ],
+        [
+          121,
+          207
+        ],
+        [
+          121,
+          236
+        ],
+        [
+          64,
+          236
+        ],
+        [
+          64,
+          206
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_middle",
+      "pixel_points": [
+        [
+          63,
+          263
+        ],
+        [
+          120,
+          264
+        ],
+        [
+          118,
+          406
+        ],
+        [
+          61,
+          406
+        ],
+        [
+          63,
+          263
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_middle_divider_0",
+      "pixel_points": [
+        [
+          62,
+          291
+        ],
+        [
+          119,
+          292
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_middle_divider_1",
+      "pixel_points": [
+        [
+          62,
+          319
+        ],
+        [
+          119,
+          320
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_lower_single",
+      "pixel_points": [
+        [
+          60,
+          425
+        ],
+        [
+          119,
+          426
+        ],
+        [
+          118,
+          456
+        ],
+        [
+          59,
+          455
+        ],
+        [
+          60,
+          425
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_lower_open_back",
+      "pixel_points": [
+        [
+          59,
+          476
+        ],
+        [
+          58,
+          532
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_lower_open_0",
+      "pixel_points": [
+        [
+          59,
+          476
+        ],
+        [
+          117,
+          477
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_lower_open_1",
+      "pixel_points": [
+        [
+          59,
+          504
+        ],
+        [
+          116,
+          505
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_lower_open_2",
+      "pixel_points": [
+        [
+          58,
+          532
+        ],
+        [
+          117,
+          533
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_lower_open_tip_0",
+      "pixel_points": [
+        [
+          117,
+          471
+        ],
+        [
+          117,
+          477
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_lower_open_tip_1",
+      "pixel_points": [
+        [
+          116,
+          499
+        ],
+        [
+          116,
+          505
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "west_lower_open_tip_2",
+      "pixel_points": [
+        [
+          117,
+          527
+        ],
+        [
+          117,
+          533
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_0",
+      "pixel_points": [
+        [
+          276,
+          121
+        ],
+        [
+          331,
+          220
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_1",
+      "pixel_points": [
+        [
+          301,
+          107
+        ],
+        [
+          365,
+          220
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_2",
+      "pixel_points": [
+        [
+          333,
+          108
+        ],
+        [
+          398,
+          220
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_3",
+      "pixel_points": [
+        [
+          366,
+          108
+        ],
+        [
+          423,
+          207
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_4",
+      "pixel_points": [
+        [
+          276,
+          121
+        ],
+        [
+          301,
+          107
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_5",
+      "pixel_points": [
+        [
+          309,
+          121
+        ],
+        [
+          333,
+          108
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_6",
+      "pixel_points": [
+        [
+          342,
+          122
+        ],
+        [
+          366,
+          108
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_7",
+      "pixel_points": [
+        [
+          331,
+          220
+        ],
+        [
+          357,
+          206
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_8",
+      "pixel_points": [
+        [
+          365,
+          220
+        ],
+        [
+          390,
+          207
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_9",
+      "pixel_points": [
+        [
+          398,
+          220
+        ],
+        [
+          423,
+          207
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_10",
+      "pixel_points": [
+        [
+          304,
+          170
+        ],
+        [
+          329,
+          157
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_11",
+      "pixel_points": [
+        [
+          337,
+          170
+        ],
+        [
+          362,
+          157
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_angled_12",
+      "pixel_points": [
+        [
+          369,
+          171
+        ],
+        [
+          395,
+          158
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_accessible_outline",
+      "pixel_points": [
+        [
+          255,
+          162
+        ],
+        [
+          278,
+          149
+        ],
+        [
+          307,
+          195
+        ],
+        [
+          284,
+          208
+        ],
+        [
+          255,
+          162
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "upper_access_strip_edge",
+      "pixel_points": [
+        [
+          282,
+          145
+        ],
+        [
+          312,
+          192
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "upper_access_hatch_0",
+      "pixel_points": [
+        [
+          281,
+          151
+        ],
+        [
+          285,
+          143
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "upper_access_hatch_1",
+      "pixel_points": [
+        [
+          285,
+          160
+        ],
+        [
+          290,
+          151
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "upper_access_hatch_2",
+      "pixel_points": [
+        [
+          290,
+          169
+        ],
+        [
+          295,
+          160
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "upper_access_hatch_3",
+      "pixel_points": [
+        [
+          295,
+          178
+        ],
+        [
+          300,
+          169
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "upper_access_hatch_4",
+      "pixel_points": [
+        [
+          300,
+          187
+        ],
+        [
+          305,
+          178
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "upper_access_hatch_5",
+      "pixel_points": [
+        [
+          305,
+          195
+        ],
+        [
+          310,
+          187
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "middle_row",
+      "pixel_points": [
+        [
+          224,
+          281
+        ],
+        [
+          412,
+          281
+        ],
+        [
+          412,
+          338
+        ],
+        [
+          224,
+          338
+        ],
+        [
+          224,
+          281
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "middle_divider_0",
+      "pixel_points": [
+        [
+          250,
+          281
+        ],
+        [
+          250,
+          338
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "middle_divider_1",
+      "pixel_points": [
+        [
+          262,
+          281
+        ],
+        [
+          262,
+          338
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "middle_divider_2",
+      "pixel_points": [
+        [
+          290,
+          281
+        ],
+        [
+          290,
+          338
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "middle_divider_3",
+      "pixel_points": [
+        [
+          319,
+          281
+        ],
+        [
+          319,
+          338
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "middle_divider_4",
+      "pixel_points": [
+        [
+          347,
+          281
+        ],
+        [
+          347,
+          338
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "middle_divider_5",
+      "pixel_points": [
+        [
+          375,
+          281
+        ],
+        [
+          375,
+          338
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "middle_hatch_0",
+      "pixel_points": [
+        [
+          251,
+          291
+        ],
+        [
+          261,
+          281
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "middle_hatch_1",
+      "pixel_points": [
+        [
+          251,
+          302
+        ],
+        [
+          261,
+          292
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "middle_hatch_2",
+      "pixel_points": [
+        [
+          251,
+          313
+        ],
+        [
+          261,
+          303
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "middle_hatch_3",
+      "pixel_points": [
+        [
+          251,
+          324
+        ],
+        [
+          261,
+          314
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "middle_hatch_4",
+      "pixel_points": [
+        [
+          251,
+          335
+        ],
+        [
+          261,
+          325
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "lower_angled_0",
+      "pixel_points": [
+        [
+          229,
+          373
+        ],
+        [
+          257,
+          421
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_1",
+      "pixel_points": [
+        [
+          252,
+          360
+        ],
+        [
+          287,
+          421
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_2",
+      "pixel_points": [
+        [
+          283,
+          360
+        ],
+        [
+          317,
+          422
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_3",
+      "pixel_points": [
+        [
+          313,
+          360
+        ],
+        [
+          347,
+          423
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_4",
+      "pixel_points": [
+        [
+          344,
+          361
+        ],
+        [
+          378,
+          424
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_5",
+      "pixel_points": [
+        [
+          374,
+          362
+        ],
+        [
+          402,
+          410
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_6",
+      "pixel_points": [
+        [
+          229,
+          373
+        ],
+        [
+          252,
+          360
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_7",
+      "pixel_points": [
+        [
+          260,
+          373
+        ],
+        [
+          283,
+          360
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_8",
+      "pixel_points": [
+        [
+          291,
+          373
+        ],
+        [
+          313,
+          360
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_9",
+      "pixel_points": [
+        [
+          322,
+          374
+        ],
+        [
+          344,
+          361
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_10",
+      "pixel_points": [
+        [
+          352,
+          375
+        ],
+        [
+          374,
+          362
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_11",
+      "pixel_points": [
+        [
+          257,
+          421
+        ],
+        [
+          280,
+          408
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_12",
+      "pixel_points": [
+        [
+          287,
+          421
+        ],
+        [
+          309,
+          409
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_13",
+      "pixel_points": [
+        [
+          317,
+          422
+        ],
+        [
+          339,
+          409
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_14",
+      "pixel_points": [
+        [
+          347,
+          423
+        ],
+        [
+          369,
+          410
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "lower_angled_15",
+      "pixel_points": [
+        [
+          378,
+          424
+        ],
+        [
+          402,
+          410
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "south_u_outline",
+      "pixel_points": [
+        [
+          221,
+          513
+        ],
+        [
+          219,
+          569
+        ],
+        [
+          371,
+          571
+        ],
+        [
+          374,
+          515
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "south_divider_0",
+      "pixel_points": [
+        [
+          253,
+          513
+        ],
+        [
+          251,
+          569
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "south_divider_1",
+      "pixel_points": [
+        [
+          285,
+          514
+        ],
+        [
+          283,
+          570
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "south_divider_2",
+      "pixel_points": [
+        [
+          290,
+          514
+        ],
+        [
+          289,
+          570
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "south_divider_3",
+      "pixel_points": [
+        [
+          318,
+          514
+        ],
+        [
+          316,
+          570
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "south_divider_4",
+      "pixel_points": [
+        [
+          346,
+          515
+        ],
+        [
+          343,
+          571
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "south_hatch_0",
+      "pixel_points": [
+        [
+          284,
+          521
+        ],
+        [
+          290,
+          514
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "south_hatch_1",
+      "pixel_points": [
+        [
+          284,
+          529
+        ],
+        [
+          290,
+          522
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "south_hatch_2",
+      "pixel_points": [
+        [
+          284,
+          537
+        ],
+        [
+          290,
+          530
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "south_hatch_3",
+      "pixel_points": [
+        [
+          284,
+          545
+        ],
+        [
+          290,
+          538
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "south_hatch_4",
+      "pixel_points": [
+        [
+          284,
+          553
+        ],
+        [
+          290,
+          546
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "south_hatch_5",
+      "pixel_points": [
+        [
+          284,
+          561
+        ],
+        [
+          290,
+          554
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "south_hatch_6",
+      "pixel_points": [
+        [
+          284,
+          569
+        ],
+        [
+          290,
+          562
+        ]
+      ],
+      "kind": "access_hatching"
+    },
+    {
+      "name": "east_upper_pair",
+      "pixel_points": [
+        [
+          535,
+          135
+        ],
+        [
+          589,
+          135
+        ],
+        [
+          589,
+          192
+        ],
+        [
+          535,
+          192
+        ],
+        [
+          535,
+          135
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_upper_divider",
+      "pixel_points": [
+        [
+          562,
+          135
+        ],
+        [
+          562,
+          192
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_upper_diagonal",
+      "pixel_points": [
+        [
+          659,
+          161
+        ],
+        [
+          679,
+          180
+        ],
+        [
+          636,
+          220
+        ],
+        [
+          617,
+          200
+        ],
+        [
+          659,
+          161
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_parallel_pair",
+      "pixel_points": [
+        [
+          536,
+          253
+        ],
+        [
+          677,
+          253
+        ],
+        [
+          677,
+          279
+        ],
+        [
+          536,
+          279
+        ],
+        [
+          536,
+          253
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_parallel_divider",
+      "pixel_points": [
+        [
+          605,
+          253
+        ],
+        [
+          605,
+          279
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_short_row",
+      "pixel_points": [
+        [
+          535,
+          302
+        ],
+        [
+          676,
+          302
+        ],
+        [
+          676,
+          328
+        ],
+        [
+          535,
+          328
+        ],
+        [
+          535,
+          302
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_short_divider_582",
+      "pixel_points": [
+        [
+          582,
+          302
+        ],
+        [
+          582,
+          328
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_short_divider_629",
+      "pixel_points": [
+        [
+          629,
+          302
+        ],
+        [
+          629,
+          328
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_lower_pair",
+      "pixel_points": [
+        [
+          535,
+          390
+        ],
+        [
+          589,
+          390
+        ],
+        [
+          589,
+          447
+        ],
+        [
+          535,
+          447
+        ],
+        [
+          535,
+          390
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_lower_divider",
+      "pixel_points": [
+        [
+          562,
+          390
+        ],
+        [
+          562,
+          447
+        ]
+      ],
+      "kind": "parking_paint"
+    },
+    {
+      "name": "east_lower_diagonal",
+      "pixel_points": [
+        [
+          628,
+          373
+        ],
+        [
+          669,
+          412
+        ],
+        [
+          650,
+          431
+        ],
+        [
+          608,
+          391
+        ],
+        [
+          628,
+          373
+        ]
+      ],
+      "kind": "parking_paint"
+    }
+  ],
+  "lines": [
+    {
+      "points": [
+        [
+          15.579722070734146,
+          1068.1061355932375
+        ],
+        [
+          28.33297086325952,
+          1061.1345410346214
+        ]
+      ],
+      "length_m": 14.53438975168118,
+      "name": "north_strip",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          28.33297086325952,
+          1061.1345410346214
+        ],
+        [
+          41.086219655784895,
+          1054.1629464760053
+        ]
+      ],
+      "length_m": 14.534389751681184,
+      "name": "north_strip",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          41.086219655784895,
+          1054.1629464760053
+        ],
+        [
+          39.927183741728506,
+          1052.0360300211792
+        ]
+      ],
+      "length_m": 2.422217549247574,
+      "name": "north_strip",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          39.927183741728506,
+          1052.0360300211792
+        ],
+        [
+          27.22427568197353,
+          1059.0739797325894
+        ]
+      ],
+      "length_m": 14.522279756117037,
+      "name": "north_strip",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          27.22427568197353,
+          1059.0739797325894
+        ],
+        [
+          14.521367622218555,
+          1066.1119294439995
+        ]
+      ],
+      "length_m": 14.522279756117037,
+      "name": "north_strip",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          14.521367622218557,
+          1066.1119294439995
+        ],
+        [
+          15.579722070734146,
+          1068.1061355932375
+        ]
+      ],
+      "length_m": 2.257647515523867,
+      "name": "north_strip",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          20.129085319585247,
+          1065.65560012605
+        ],
+        [
+          19.02563158735128,
+          1063.5862256410844
+        ]
+      ],
+      "length_m": 2.345191015292378,
+      "name": "north_divider_0",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          25.40710685640629,
+          1062.710165691523
+        ],
+        [
+          24.300462474405453,
+          1060.6462227353443
+        ]
+      ],
+      "length_m": 2.341905701469063,
+      "name": "north_divider_1",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          30.635573398200357,
+          1059.8939617918777
+        ],
+        [
+          29.483084642491914,
+          1057.7561008015914
+        ]
+      ],
+      "length_m": 2.42871981624524,
+      "name": "north_divider_2",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          35.885290217388956,
+          1056.9641851241083
+        ],
+        [
+          34.72953201230838,
+          1054.8319199091566
+        ]
+      ],
+      "length_m": 2.4253519281754423,
+      "name": "north_divider_3",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          2.234008117948064,
+          1064.428429228199
+        ],
+        [
+          6.514542985178804,
+          1062.0323308966615
+        ]
+      ],
+      "length_m": 4.905534218000655,
+      "name": "west_upper_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          6.514542985178804,
+          1062.0323308966615
+        ],
+        [
+          4.049467091664792,
+          1057.5557123839728
+        ]
+      ],
+      "length_m": 5.1104512979707435,
+      "name": "west_upper_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          4.049467091664792,
+          1057.5557123839728
+        ],
+        [
+          -0.22553758561566983,
+          1059.9422360197714
+        ]
+      ],
+      "length_m": 4.8960351362091865,
+      "name": "west_upper_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -0.22553758561567008,
+          1059.9422360197714
+        ],
+        [
+          2.234008117948064,
+          1064.428429228199
+        ]
+      ],
+      "length_m": 5.116179685200847,
+      "name": "west_upper_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          1.0214738205033795,
+          1062.1224059915678
+        ],
+        [
+          5.220655143044624,
+          1059.773220728382
+        ]
+      ],
+      "length_m": 4.811631239023655,
+      "name": "west_upper_divider",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -1.3406764927155197,
+          1058.2038576872208
+        ],
+        [
+          3.08909385287791,
+          1055.7373573655382
+        ]
+      ],
+      "length_m": 5.0701567186389065,
+      "name": "west_single",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          3.08909385287791,
+          1055.7373573655382
+        ],
+        [
+          1.8803347924034917,
+          1053.4487126856131
+        ]
+      ],
+      "length_m": 2.5882412826527847,
+      "name": "west_single",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          1.8803347924034917,
+          1053.4487126856131
+        ],
+        [
+          -2.58796893350984,
+          1055.8311432266646
+        ]
+      ],
+      "length_m": 5.063764752626817,
+      "name": "west_single",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -2.58796893350984,
+          1055.8311432266646
+        ],
+        [
+          -1.3406764927155197,
+          1058.2038576872208
+        ]
+      ],
+      "length_m": 2.6805805983396453,
+      "name": "west_single",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -3.7867799652060192,
+          1053.7416142550583
+        ],
+        [
+          0.637268550929007,
+          1051.2849449305475
+        ]
+      ],
+      "length_m": 5.060378389321192,
+      "name": "west_middle",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          0.6372685509290068,
+          1051.2849449305475
+        ],
+        [
+          -5.391687919018254,
+          1040.2467654871946
+        ]
+      ],
+      "length_m": 12.577349543531692,
+      "name": "west_middle",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -5.391687919018254,
+          1040.2467654871946
+        ],
+        [
+          -9.842497452772344,
+          1042.6010331750613
+        ]
+      ],
+      "length_m": 5.035104949441421,
+      "name": "west_middle",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -9.842497452772344,
+          1042.6010331750613
+        ],
+        [
+          -3.7867799652060192,
+          1053.7416142550583
+        ]
+      ],
+      "length_m": 12.680073386585882,
+      "name": "west_middle",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -5.024808542907101,
+          1051.5771252294028
+        ],
+        [
+          -0.6034775326788182,
+          1049.125215804005
+        ]
+      ],
+      "length_m": 5.055692606593189,
+      "name": "west_middle_divider_0",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -6.182194993615539,
+          1049.375074656537
+        ],
+        [
+          -1.7637538992730937,
+          1046.9280064605728
+        ]
+      ],
+      "length_m": 5.050818197072,
+      "name": "west_middle_divider_1",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -10.700092177623914,
+          1041.1592030898498
+        ],
+        [
+          -6.136294016367595,
+          1038.6477498972058
+        ]
+      ],
+      "length_m": 5.209189072737556,
+      "name": "west_lower_single",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -6.136294016367595,
+          1038.6477498972058
+        ],
+        [
+          -7.446015579589618,
+          1036.3561761720891
+        ]
+      ],
+      "length_m": 2.639447046412158,
+      "name": "west_lower_single",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -7.446015579589618,
+          1036.3561761720891
+        ],
+        [
+          -12.006801008822464,
+          1038.862436422181
+        ]
+      ],
+      "length_m": 5.204046903390955,
+      "name": "west_lower_single",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -12.006801008822464,
+          1038.862436422181
+        ],
+        [
+          -10.700092177623914,
+          1041.1592030898498
+        ]
+      ],
+      "length_m": 2.642465722624801,
+      "name": "west_lower_single",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -12.865314703260436,
+          1037.2286183054925
+        ],
+        [
+          -15.22667310681542,
+          1032.924092166452
+        ]
+      ],
+      "length_m": 4.909680110936208,
+      "name": "west_lower_open_back",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -12.865314703260436,
+          1037.2286183054925
+        ],
+        [
+          -8.38463077430079,
+          1034.7671040457844
+        ]
+      ],
+      "length_m": 5.112297029905795,
+      "name": "west_lower_open_0",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -14.008102774394455,
+          1035.0538040116137
+        ],
+        [
+          -9.608161700581231,
+          1032.6380947739065
+        ]
+      ],
+      "length_m": 5.019475328574963,
+      "name": "west_lower_open_1",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -15.22667310681542,
+          1032.924092166452
+        ],
+        [
+          -10.673886912705827,
+          1030.4312390478772
+        ]
+      ],
+      "length_m": 5.190585593173804,
+      "name": "west_lower_open_2",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -8.138839050155507,
+          1035.2326350606925
+        ],
+        [
+          -8.38463077430079,
+          1034.7671040457844
+        ]
+      ],
+      "length_m": 0.52643394409899,
+      "name": "west_lower_open_tip_0",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -9.362845803914373,
+          1033.102762754444
+        ],
+        [
+          -9.608161700581231,
+          1032.6380947739065
+        ]
+      ],
+      "length_m": 0.5254485905341528,
+      "name": "west_lower_open_tip_1",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -10.429023427877821,
+          1030.8950119718938
+        ],
+        [
+          -10.673886912705827,
+          1030.4312390478772
+        ]
+      ],
+      "length_m": 0.5244458515929777,
+      "name": "west_lower_open_tip_2",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          18.82150894685576,
+          1056.0463963448572
+        ],
+        [
+          18.930214656952295,
+          1045.9689653787964
+        ]
+      ],
+      "length_m": 10.078017255746698,
+      "name": "upper_angled_0",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          21.364218927641843,
+          1056.106430436507
+        ],
+        [
+          21.570217274819917,
+          1044.560296564431
+        ]
+      ],
+      "length_m": 11.547971367774648,
+      "name": "upper_angled_1",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          23.81613242161746,
+          1054.689479509485
+        ],
+        [
+          24.129251903745562,
+          1043.194831146991
+        ]
+      ],
+      "length_m": 11.49891233062823,
+      "name": "upper_angled_2",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          26.385083792539913,
+          1053.3114597677982
+        ],
+        [
+          26.61509785807068,
+          1043.1765214523386
+        ]
+      ],
+      "length_m": 10.13754808267322,
+      "name": "upper_angled_3",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          18.82150894685576,
+          1056.0463963448572
+        ],
+        [
+          21.364218927641843,
+          1056.106430436507
+        ]
+      ],
+      "length_m": 2.5434185928685396,
+      "name": "upper_angled_4",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          21.39537311503404,
+          1054.6665896728314
+        ],
+        [
+          23.81613242161746,
+          1054.689479509485
+        ]
+      ],
+      "length_m": 2.4208675232305192,
+      "name": "upper_angled_5",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          23.923561039840212,
+          1053.2097493986605
+        ],
+        [
+          26.385083792539913,
+          1053.3114597677982
+        ]
+      ],
+      "length_m": 2.463623197903533,
+      "name": "upper_angled_6",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          18.930214656952295,
+          1045.9689653787964
+        ],
+        [
+          21.539311868382168,
+          1045.987362462474
+        ]
+      ],
+      "length_m": 2.609162070738225,
+      "name": "upper_angled_7",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          21.570217274819917,
+          1044.560296564431
+        ],
+        [
+          24.05776005314706,
+          1044.5419169753172
+        ]
+      ],
+      "length_m": 2.4876106775987896,
+      "name": "upper_angled_8",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          24.129251903745562,
+          1043.194831146991
+        ],
+        [
+          26.61509785807068,
+          1043.1765214523386
+        ]
+      ],
+      "length_m": 2.4859133841614067,
+      "name": "upper_angled_9",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          18.93600072516152,
+          1051.0150034036012
+        ],
+        [
+          21.430835384056767,
+          1050.996294858565
+        ]
+      ],
+      "length_m": 2.4949048047735873,
+      "name": "upper_angled_10",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          21.5041029185505,
+          1049.6414673238323
+        ],
+        [
+          23.997230804139065,
+          1049.6228294301964
+        ]
+      ],
+      "length_m": 2.493197550331399,
+      "name": "upper_angled_11",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          23.94896196009068,
+          1048.232770714465
+        ],
+        [
+          26.517974168105184,
+          1048.1726669617065
+        ]
+      ],
+      "length_m": 2.5697151955077064,
+      "name": "upper_angled_12",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          15.453385453280614,
+          1053.6883135827013
+        ],
+        [
+          17.79545452363657,
+          1053.7529705389686
+        ]
+      ],
+      "length_m": 2.342961385151657,
+      "name": "upper_accessible_outline",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          17.79545452363657,
+          1053.7529705389686
+        ],
+        [
+          18.116199819238805,
+          1048.9255816495481
+        ]
+      ],
+      "length_m": 4.838032764910895,
+      "name": "upper_accessible_outline",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          18.116199819238805,
+          1048.9255816495481
+        ],
+        [
+          15.77911346270454,
+          1048.8610432895975
+        ]
+      ],
+      "length_m": 2.337977296254973,
+      "name": "upper_accessible_outline",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          15.77911346270454,
+          1048.8610432895975
+        ],
+        [
+          15.453385453280614,
+          1053.6883135827013
+        ]
+      ],
+      "length_m": 4.8382473292304295,
+      "name": "upper_accessible_outline",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          18.27615223765679,
+          1053.9013444897241
+        ],
+        [
+          18.631584462046494,
+          1048.9532661557123
+        ]
+      ],
+      "length_m": 4.960827679495817,
+      "name": "upper_access_strip_edge",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          17.945042748040137,
+          1053.470058499502
+        ],
+        [
+          18.594501927726224,
+          1053.9337777632024
+        ]
+      ],
+      "length_m": 0.7980180333835264,
+      "name": "upper_access_hatch_0",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          17.87736231616768,
+          1052.5940035857489
+        ],
+        [
+          18.64670055973613,
+          1053.0944438484507
+        ]
+      ],
+      "length_m": 0.9177809049822937,
+      "name": "upper_access_hatch_1",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          17.887650703333772,
+          1051.67694637358
+        ],
+        [
+          18.656680562319494,
+          1052.176992579546
+        ]
+      ],
+      "length_m": 0.9173075449993259,
+      "name": "upper_access_hatch_2",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          17.89793078988428,
+          1050.7606290382514
+        ],
+        [
+          18.666652511404713,
+          1051.2602816603594
+        ]
+      ],
+      "length_m": 0.9168346786180833,
+      "name": "upper_access_hatch_3",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          17.90820258586049,
+          1049.8450506847319
+        ],
+        [
+          18.676616416736167,
+          1050.3443101950988
+        ]
+      ],
+      "length_m": 0.9163623050807537,
+      "name": "upper_access_hatch_4",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          17.960561209333445,
+          1049.0087260932125
+        ],
+        [
+          18.68657228804253,
+          1049.429077289418
+        ]
+      ],
+      "length_m": 0.8389202671051199,
+      "name": "upper_access_hatch_5",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          8.050070201327474,
+          1045.628206573599
+        ],
+        [
+          22.643829585385582,
+          1037.8634779612112
+        ]
+      ],
+      "length_m": 16.53084460588204,
+      "name": "middle_row",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          22.643829585385582,
+          1037.8634779612112
+        ],
+        [
+          20.251845365361014,
+          1033.440232697778
+        ]
+      ],
+      "length_m": 5.028586995303097,
+      "name": "middle_row",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          20.251845365361014,
+          1033.440232697778
+        ],
+        [
+          5.677593031949842,
+          1041.1738819349086
+        ]
+      ],
+      "length_m": 16.499035171818807,
+      "name": "middle_row",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          5.677593031949842,
+          1041.1738819349086
+        ],
+        [
+          8.050070201327474,
+          1045.628206573599
+        ]
+      ],
+      "length_m": 5.046747061827318,
+      "name": "middle_row",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          10.074685698317438,
+          1044.5509933987857
+        ],
+        [
+          7.69949007619057,
+          1040.10098692966
+        ]
+      ],
+      "length_m": 5.044215679234206,
+      "name": "middle_divider_0",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          11.008436372074065,
+          1044.0541837431958
+        ],
+        [
+          8.631988327458432,
+          1039.606168106398
+        ]
+      ],
+      "length_m": 5.043049515318684,
+      "name": "middle_divider_1",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          13.185502121834983,
+          1042.8958581690001
+        ],
+        [
+          10.806137268314565,
+          1038.4524824892417
+        ]
+      ],
+      "length_m": 5.040333772443753,
+      "name": "middle_divider_2",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          15.437835445723637,
+          1041.6974858685949
+        ],
+        [
+          13.055457726839789,
+          1037.2589080231091
+        ]
+      ],
+      "length_m": 5.037528847150248,
+      "name": "middle_divider_3",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          17.610106951377,
+          1040.5417111110469
+        ],
+        [
+          15.22482807404895,
+          1036.1077581083869
+        ]
+      ],
+      "length_m": 5.03482815520303,
+      "name": "middle_divider_4",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          19.78002918808726,
+          1039.3871863011857
+        ],
+        [
+          17.391856810198046,
+          1034.9578507410124
+        ]
+      ],
+      "length_m": 5.032134816469906,
+      "name": "middle_divider_5",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          9.735130832023838,
+          1043.727664793973
+        ],
+        [
+          10.930640382404706,
+          1044.0955757334993
+        ]
+      ],
+      "length_m": 1.2508403353246365,
+      "name": "middle_hatch_0",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          9.276335525765512,
+          1042.8681666661835
+        ],
+        [
+          10.4713319829538,
+          1043.235814961789
+        ]
+      ],
+      "length_m": 1.250272691037507,
+      "name": "middle_hatch_1",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          8.817882508217576,
+          1042.00930977535
+        ],
+        [
+          10.012366304960736,
+          1042.3766957164808
+        ]
+      ],
+      "length_m": 1.2497055534895103,
+      "name": "middle_hatch_2",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          8.359771396471121,
+          1041.151093404139
+        ],
+        [
+          9.553742964976648,
+          1041.518217279813
+        ]
+      ],
+      "length_m": 1.249138922013658,
+      "name": "middle_hatch_3",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          7.902001808188162,
+          1040.2935168362853
+        ],
+        [
+          9.095461580124462,
+          1040.6603789350927
+        ]
+      ],
+      "length_m": 1.248572795944068,
+      "name": "middle_hatch_4",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          4.614010367077361,
+          1038.241388750809
+        ],
+        [
+          4.800181209384122,
+          1033.364812237987
+        ]
+      ],
+      "length_m": 4.880128898700449,
+      "name": "lower_angled_0",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          6.940565948127914,
+          1038.3056765467654
+        ],
+        [
+          7.125446144793331,
+          1032.1357182650588
+        ]
+      ],
+      "length_m": 6.172727588766498,
+      "name": "lower_angled_1",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          9.347204364141747,
+          1037.0299379493456
+        ],
+        [
+          9.406549332619056,
+          1030.8307553572897
+        ]
+      ],
+      "length_m": 6.199466641166173,
+      "name": "lower_angled_2",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          11.673469668972814,
+          1035.7968044559786
+        ],
+        [
+          11.684866721287671,
+          1029.5273861365529
+        ]
+      ],
+      "length_m": 6.269428678655886,
+      "name": "lower_angled_3",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          14.032753837515948,
+          1034.4465351981694
+        ],
+        [
+          14.037592814524679,
+          1028.1848124428502
+        ]
+      ],
+      "length_m": 6.261724625067792,
+      "name": "lower_angled_4",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          16.311751254388255,
+          1033.1389471299572
+        ],
+        [
+          16.472253981371562,
+          1028.2851519668168
+        ]
+      ],
+      "length_m": 4.8564481476789165,
+      "name": "lower_angled_5",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          4.614010367077361,
+          1038.241388750809
+        ],
+        [
+          6.940565948127914,
+          1038.3056765467654
+        ]
+      ],
+      "length_m": 2.327443617453798,
+      "name": "lower_angled_6",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          7.0220497789996426,
+          1036.9656836307024
+        ],
+        [
+          9.347204364141747,
+          1037.0299379493456
+        ]
+      ],
+      "length_m": 2.326042231403302,
+      "name": "lower_angled_7",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          9.427210217090416,
+          1035.6915037022675
+        ],
+        [
+          11.673469668972814,
+          1035.7968044559786
+        ]
+      ],
+      "length_m": 2.2487262558842396,
+      "name": "lower_angled_8",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          11.787875953639958,
+          1034.3413216716738
+        ],
+        [
+          14.032753837515948,
+          1034.4465351981694
+        ]
+      ],
+      "length_m": 2.2473421189647977,
+      "name": "lower_angled_9",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          14.068211220816496,
+          1033.033818040113
+        ],
+        [
+          16.311751254388255,
+          1033.1389471299572
+        ]
+      ],
+      "length_m": 2.24600178267308,
+      "name": "lower_angled_10",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          4.800181209384122,
+          1033.364812237987
+        ],
+        [
+          7.12170827933438,
+          1033.42898009599
+        ]
+      ],
+      "length_m": 2.322413712178027,
+      "name": "lower_angled_11",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          7.125446144793331,
+          1032.1357182650588
+        ],
+        [
+          9.326703642906685,
+          1032.163423030959
+        ]
+      ],
+      "length_m": 2.2014318356592013,
+      "name": "lower_angled_12",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          9.406549332619056,
+          1030.8307553572897
+        ],
+        [
+          11.64797052593917,
+          1030.9357546925773
+        ]
+      ],
+      "length_m": 2.2438791915509646,
+      "name": "lower_angled_13",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          11.684866721287671,
+          1029.5273861365529
+        ],
+        [
+          13.92495418112479,
+          1029.6323013579786
+        ]
+      ],
+      "length_m": 2.2425429831792116,
+      "name": "lower_angled_14",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          14.037592814524679,
+          1028.1848124428502
+        ],
+        [
+          16.472253981371562,
+          1028.2851519668168
+        ]
+      ],
+      "length_m": 2.4367279325813263,
+      "name": "lower_angled_15",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -1.7818446194122195,
+          1027.72759958375
+        ],
+        [
+          -4.23098845740406,
+          1023.5001531216255
+        ]
+      ],
+      "length_m": 4.885653398400381,
+      "name": "south_u_outline",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          -4.23098845740406,
+          1023.5001531216255
+        ],
+        [
+          7.416871818754738,
+          1017.1896098296597
+        ]
+      ],
+      "length_m": 13.247475444502355,
+      "name": "south_u_outline",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          7.416871818754737,
+          1017.1896098296597
+        ],
+        [
+          9.957227235365139,
+          1021.3522842209383
+        ]
+      ],
+      "length_m": 4.876603708577095,
+      "name": "south_u_outline",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          0.6964172436323119,
+          1026.4232371196688
+        ],
+        [
+          -1.7557949506000345,
+          1022.2007898194195
+        ]
+      ],
+      "length_m": 4.8828686086075,
+      "name": "south_divider_0",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          3.130471775463443,
+          1025.0435757112757
+        ],
+        [
+          0.6753589624119094,
+          1020.8264019314415
+        ]
+      ],
+      "length_m": 4.879767782807984,
+      "name": "south_divider_1",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          3.5169407922658085,
+          1024.8401782229448
+        ],
+        [
+          1.1385403853757476,
+          1020.5832641645409
+        ]
+      ],
+      "length_m": 4.876279913636201,
+      "name": "south_divider_2",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          5.679797325271969,
+          1023.701873294717
+        ],
+        [
+          3.2215398412408733,
+          1019.4898355185619
+        ]
+      ],
+      "length_m": 4.876914197066843,
+      "name": "south_divider_3",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          7.799061470532389,
+          1022.4880675971787
+        ],
+        [
+          5.26127680114922,
+          1018.3210935613481
+        ]
+      ],
+      "length_m": 4.878936732879631,
+      "name": "south_divider_4",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          2.7651191333938665,
+          1024.5460757914175
+        ],
+        [
+          3.5169407922658085,
+          1024.8401782229448
+        ]
+      ],
+      "length_m": 0.8072992301366635,
+      "name": "south_hatch_0",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          2.436085338863083,
+          1023.9313186448123
+        ],
+        [
+          3.187664999604946,
+          1024.2252678837938
+        ]
+      ],
+      "length_m": 0.8070180552742434,
+      "name": "south_hatch_1",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          2.1072286163407665,
+          1023.3168923343843
+        ],
+        [
+          2.858566430517441,
+          1023.6106885030977
+        ]
+      ],
+      "length_m": 0.8067370697832288,
+      "name": "south_hatch_2",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          1.7785488229264161,
+          1022.7027965931424
+        ],
+        [
+          2.529644941963265,
+          1022.9964398137347
+        ]
+      ],
+      "length_m": 0.8064562734780232,
+      "name": "south_hatch_3",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          1.4500458158732599,
+          1022.0890311543822
+        ],
+        [
+          2.2009003910562916,
+          1022.3825215488704
+        ]
+      ],
+      "length_m": 0.8061756661734144,
+      "name": "south_hatch_4",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          1.1217194525880376,
+          1021.4755957516867
+        ],
+        [
+          1.87233263506407,
+          1021.7689334419565
+        ]
+      ],
+      "length_m": 0.8058952476839855,
+      "name": "south_hatch_5",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          0.7935695906308105,
+          1020.8624901189255
+        ],
+        [
+          1.5439415314076284,
+          1021.1556752267327
+        ]
+      ],
+      "length_m": 0.8056150178249372,
+      "name": "south_hatch_6",
+      "kind": "access_hatching",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          38.33617752180208,
+          1044.1695559844363
+        ],
+        [
+          42.50279584073933,
+          1041.9373769455417
+        ]
+      ],
+      "length_m": 4.726873329949095,
+      "name": "east_upper_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          42.50279584073933,
+          1041.9373769455417
+        ],
+        [
+          40.068870930502385,
+          1037.4995320349785
+        ]
+      ],
+      "length_m": 5.061467960867022,
+      "name": "east_upper_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          40.068870930502385,
+          1037.4995320349785
+        ],
+        [
+          35.90775736355368,
+          1039.7227746320366
+        ]
+      ],
+      "length_m": 4.717803913095378,
+      "name": "east_upper_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          35.90775736355368,
+          1039.7227746320366
+        ],
+        [
+          38.33617752180208,
+          1044.1695559844363
+        ]
+      ],
+      "length_m": 5.066664470935216,
+      "name": "east_upper_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          40.420574427300274,
+          1043.0528837276943
+        ],
+        [
+          37.989398360174086,
+          1038.6105740489454
+        ]
+      ],
+      "length_m": 5.0640628305021105,
+      "name": "east_upper_divider",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          46.77642600514957,
+          1037.0296055080864
+        ],
+        [
+          47.49837036857729,
+          1034.7341476765876
+        ]
+      ],
+      "length_m": 2.4063105202933803,
+      "name": "east_upper_diagonal",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          47.49837036857729,
+          1034.7341476765876
+        ],
+        [
+          42.4890147622434,
+          1033.3983160970172
+        ]
+      ],
+      "length_m": 5.184408317222539,
+      "name": "east_upper_diagonal",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          42.4890147622434,
+          1033.3983160970172
+        ],
+        [
+          41.88182312622902,
+          1035.7277225789564
+        ]
+      ],
+      "length_m": 2.407242455787628,
+      "name": "east_upper_diagonal",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          41.88182312622902,
+          1035.7277225789564
+        ],
+        [
+          46.77642600514957,
+          1037.0296055080864
+        ]
+      ],
+      "length_m": 5.064783954276565,
+      "name": "east_upper_diagonal",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          33.39631280070711,
+          1034.9418787701752
+        ],
+        [
+          44.22753565232415,
+          1029.1714527720449
+        ]
+      ],
+      "length_m": 12.272457156628816,
+      "name": "east_parallel_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          44.22753565232415,
+          1029.1714527720449
+        ],
+        [
+          43.12094267261414,
+          1027.1677000160946
+        ]
+      ],
+      "length_m": 2.28901138697947,
+      "name": "east_parallel_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          43.12094267261414,
+          1027.1677000160946
+        ],
+        [
+          32.29622421584354,
+          1032.9276205669692
+        ]
+      ],
+      "length_m": 12.261778599401355,
+      "name": "east_parallel_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          32.29622421584354,
+          1032.9276205669692
+        ],
+        [
+          33.39631280070711,
+          1034.9418787701752
+        ]
+      ],
+      "length_m": 2.295088452267149,
+      "name": "east_parallel_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          38.70404284611438,
+          1032.1141404930975
+        ],
+        [
+          37.600760413958334,
+          1030.1050338010964
+        ]
+      ],
+      "length_m": 2.292104235183829,
+      "name": "east_parallel_divider",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          31.24773783002839,
+          1031.1896186651359
+        ],
+        [
+          42.067123266834585,
+          1025.4387471269522
+        ]
+      ],
+      "length_m": 12.252821090625007,
+      "name": "east_short_row",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          42.067123266834585,
+          1025.4387471269522
+        ],
+        [
+          40.9642203373551,
+          1023.4415194240811
+        ]
+      ],
+      "length_m": 2.2815155859582026,
+      "name": "east_short_row",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          40.9642203373551,
+          1023.4415194240811
+        ],
+        [
+          30.15132830303421,
+          1029.181937489096
+        ]
+      ],
+      "length_m": 12.24218255488091,
+      "name": "east_short_row",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          30.15132830303421,
+          1029.181937489096
+        ],
+        [
+          31.24773783002839,
+          1031.1896186651359
+        ]
+      ],
+      "length_m": 2.2875527437652985,
+      "name": "east_short_row",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          34.860715919901686,
+          1029.2691978624487
+        ],
+        [
+          33.76213231198135,
+          1027.2650105007938
+        ]
+      ],
+      "length_m": 2.2855312126961733,
+      "name": "east_short_divider_582",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          38.4671718505682,
+          1027.3522438093257
+        ],
+        [
+          37.36642378896788,
+          1025.3515409275842
+        ]
+      ],
+      "length_m": 2.2835188451435378,
+      "name": "east_short_divider_629",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          27.544552900184083,
+          1024.4085624156287
+        ],
+        [
+          31.68663367841178,
+          1022.2159590817355
+        ]
+      ],
+      "length_m": 4.68661312177173,
+      "name": "east_lower_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          31.68663367841178,
+          1022.2159590817355
+        ],
+        [
+          29.294203734252278,
+          1017.8537731297731
+        ]
+      ],
+      "length_m": 4.975177114154723,
+      "name": "east_lower_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          29.294203734252278,
+          1017.8537731297731
+        ],
+        [
+          25.157576519022466,
+          1020.0376704905575
+        ]
+      ],
+      "length_m": 4.6777229931047595,
+      "name": "east_lower_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          25.157576519022466,
+          1020.0376704905575
+        ],
+        [
+          27.544552900184083,
+          1024.4085624156287
+        ]
+      ],
+      "length_m": 4.980196026751954,
+      "name": "east_lower_pair",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          29.61666535856857,
+          1023.3116932506581
+        ],
+        [
+          27.2269587364657,
+          1018.9451576466423
+        ]
+      ],
+      "length_m": 4.9776832885248705,
+      "name": "east_lower_divider",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          35.38928759211551,
+          1021.9375946624298
+        ],
+        [
+          36.87973704299234,
+          1017.2953244205929
+        ]
+      ],
+      "length_m": 4.8756653457618535,
+      "name": "east_lower_diagonal",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          36.87973704299234,
+          1017.2953244205929
+        ],
+        [
+          34.629148655458586,
+          1016.612240331817
+        ]
+      ],
+      "length_m": 2.3519676788681814,
+      "name": "east_lower_diagonal",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          34.629148655458586,
+          1016.612240331817
+        ],
+        [
+          33.099909520995546,
+          1021.3689465047036
+        ]
+      ],
+      "length_m": 4.996481356469787,
+      "name": "east_lower_diagonal",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    },
+    {
+      "points": [
+        [
+          33.099909520995546,
+          1021.3689465047036
+        ],
+        [
+          35.38928759211551,
+          1021.9375946624298
+        ]
+      ],
+      "length_m": 2.3589431277185082,
+      "name": "east_lower_diagonal",
+      "kind": "parking_paint",
+      "source": "USER_TOPDOWN_MANUAL_TRACE"
+    }
+  ],
+  "special_spaces": [
+    {
+      "name": "upper_accessible",
+      "kind": "accessible",
+      "pixel_polygon": [
+        [
+          255,
+          162
+        ],
+        [
+          278,
+          149
+        ],
+        [
+          307,
+          195
+        ],
+        [
+          284,
+          208
+        ]
+      ],
+      "polygon": [
+        [
+          15.453385453280614,
+          1053.6883135827013
+        ],
+        [
+          17.79545452363657,
+          1053.7529705389686
+        ],
+        [
+          18.116199819238805,
+          1048.9255816495481
+        ],
+        [
+          15.77911346270454,
+          1048.8610432895975
+        ]
+      ]
+    },
+    {
+      "name": "middle_left_accessible",
+      "kind": "accessible",
+      "pixel_polygon": [
+        [
+          224,
+          281
+        ],
+        [
+          250,
+          281
+        ],
+        [
+          250,
+          338
+        ],
+        [
+          224,
+          338
+        ]
+      ],
+      "polygon": [
+        [
+          8.050070201327474,
+          1045.628206573599
+        ],
+        [
+          10.074685698317438,
+          1044.5509933987857
+        ],
+        [
+          7.69949007619057,
+          1040.10098692966
+        ],
+        [
+          5.677593031949842,
+          1041.1738819349086
+        ]
+      ]
+    },
+    {
+      "name": "middle_right_accessible",
+      "kind": "accessible",
+      "pixel_polygon": [
+        [
+          375,
+          281
+        ],
+        [
+          412,
+          281
+        ],
+        [
+          412,
+          338
+        ],
+        [
+          375,
+          338
+        ]
+      ],
+      "polygon": [
+        [
+          19.78002918808726,
+          1039.3871863011857
+        ],
+        [
+          22.643829585385582,
+          1037.8634779612112
+        ],
+        [
+          20.251845365361014,
+          1033.440232697778
+        ],
+        [
+          17.391856810198046,
+          1034.9578507410124
+        ]
+      ]
+    },
+    {
+      "name": "middle_pregnancy",
+      "kind": "pregnancy",
+      "pixel_polygon": [
+        [
+          347,
+          281
+        ],
+        [
+          375,
+          281
+        ],
+        [
+          375,
+          338
+        ],
+        [
+          347,
+          338
+        ]
+      ],
+      "polygon": [
+        [
+          17.610106951377,
+          1040.5417111110469
+        ],
+        [
+          19.78002918808726,
+          1039.3871863011857
+        ],
+        [
+          17.391856810198046,
+          1034.9578507410124
+        ],
+        [
+          15.22482807404895,
+          1036.1077581083869
+        ]
+      ]
+    }
+  ],
+  "selectable_bays": [
+    {
+      "id": "angled_01",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          276,
+          121
+        ],
+        [
+          304,
+          170
+        ],
+        [
+          329,
+          157
+        ],
+        [
+          301,
+          107
+        ]
+      ],
+      "polygon": [
+        [
+          18.82150894685576,
+          1056.0463963448572
+        ],
+        [
+          18.93600072516152,
+          1051.0150034036012
+        ],
+        [
+          21.430835384056767,
+          1050.996294858565
+        ],
+        [
+          21.364218927641843,
+          1056.106430436507
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 3
+    },
+    {
+      "id": "angled_02",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          304,
+          170
+        ],
+        [
+          331,
+          220
+        ],
+        [
+          357,
+          206
+        ],
+        [
+          329,
+          157
+        ]
+      ],
+      "polygon": [
+        [
+          18.93600072516152,
+          1051.0150034036012
+        ],
+        [
+          18.930214656952295,
+          1045.9689653787964
+        ],
+        [
+          21.539311868382168,
+          1045.987362462474
+        ],
+        [
+          21.430835384056767,
+          1050.996294858565
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 1
+    },
+    {
+      "id": "angled_03",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          309,
+          121
+        ],
+        [
+          337,
+          170
+        ],
+        [
+          362,
+          157
+        ],
+        [
+          333,
+          108
+        ]
+      ],
+      "polygon": [
+        [
+          21.39537311503404,
+          1054.6665896728314
+        ],
+        [
+          21.5041029185505,
+          1049.6414673238323
+        ],
+        [
+          23.997230804139065,
+          1049.6228294301964
+        ],
+        [
+          23.81613242161746,
+          1054.689479509485
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 3
+    },
+    {
+      "id": "angled_04",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          337,
+          170
+        ],
+        [
+          365,
+          220
+        ],
+        [
+          390,
+          207
+        ],
+        [
+          362,
+          157
+        ]
+      ],
+      "polygon": [
+        [
+          21.5041029185505,
+          1049.6414673238323
+        ],
+        [
+          21.570217274819917,
+          1044.560296564431
+        ],
+        [
+          24.05776005314706,
+          1044.5419169753172
+        ],
+        [
+          23.997230804139065,
+          1049.6228294301964
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 1
+    },
+    {
+      "id": "angled_05",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          342,
+          122
+        ],
+        [
+          369,
+          171
+        ],
+        [
+          395,
+          158
+        ],
+        [
+          366,
+          108
+        ]
+      ],
+      "polygon": [
+        [
+          23.923561039840212,
+          1053.2097493986605
+        ],
+        [
+          23.94896196009068,
+          1048.232770714465
+        ],
+        [
+          26.517974168105184,
+          1048.1726669617065
+        ],
+        [
+          26.385083792539913,
+          1053.3114597677982
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 3
+    },
+    {
+      "id": "angled_06",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          369,
+          171
+        ],
+        [
+          398,
+          220
+        ],
+        [
+          423,
+          207
+        ],
+        [
+          395,
+          158
+        ]
+      ],
+      "polygon": [
+        [
+          23.94896196009068,
+          1048.232770714465
+        ],
+        [
+          24.129251903745562,
+          1043.194831146991
+        ],
+        [
+          26.61509785807068,
+          1043.1765214523386
+        ],
+        [
+          26.517974168105184,
+          1048.1726669617065
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 1
+    },
+    {
+      "id": "angled_07",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          229,
+          373
+        ],
+        [
+          257,
+          421
+        ],
+        [
+          280,
+          408
+        ],
+        [
+          252,
+          360
+        ]
+      ],
+      "polygon": [
+        [
+          4.614010367077361,
+          1038.241388750809
+        ],
+        [
+          4.800181209384122,
+          1033.364812237987
+        ],
+        [
+          7.12170827933438,
+          1033.42898009599
+        ],
+        [
+          6.940565948127914,
+          1038.3056765467654
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 1
+    },
+    {
+      "id": "angled_08",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          260,
+          373
+        ],
+        [
+          287,
+          421
+        ],
+        [
+          309,
+          409
+        ],
+        [
+          283,
+          360
+        ]
+      ],
+      "polygon": [
+        [
+          7.0220497789996426,
+          1036.9656836307024
+        ],
+        [
+          7.125446144793331,
+          1032.1357182650588
+        ],
+        [
+          9.326703642906685,
+          1032.163423030959
+        ],
+        [
+          9.347204364141747,
+          1037.0299379493456
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 1
+    },
+    {
+      "id": "angled_09",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          291,
+          373
+        ],
+        [
+          317,
+          422
+        ],
+        [
+          339,
+          409
+        ],
+        [
+          313,
+          360
+        ]
+      ],
+      "polygon": [
+        [
+          9.427210217090416,
+          1035.6915037022675
+        ],
+        [
+          9.406549332619056,
+          1030.8307553572897
+        ],
+        [
+          11.64797052593917,
+          1030.9357546925773
+        ],
+        [
+          11.673469668972814,
+          1035.7968044559786
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 1
+    },
+    {
+      "id": "angled_10",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          322,
+          374
+        ],
+        [
+          347,
+          423
+        ],
+        [
+          369,
+          410
+        ],
+        [
+          344,
+          361
+        ]
+      ],
+      "polygon": [
+        [
+          11.787875953639958,
+          1034.3413216716738
+        ],
+        [
+          11.684866721287671,
+          1029.5273861365529
+        ],
+        [
+          13.92495418112479,
+          1029.6323013579786
+        ],
+        [
+          14.032753837515948,
+          1034.4465351981694
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 1
+    },
+    {
+      "id": "angled_11",
+      "kind": "standard_angled",
+      "pixel_polygon": [
+        [
+          352,
+          375
+        ],
+        [
+          378,
+          424
+        ],
+        [
+          402,
+          410
+        ],
+        [
+          374,
+          362
+        ]
+      ],
+      "polygon": [
+        [
+          14.068211220816496,
+          1033.033818040113
+        ],
+        [
+          14.037592814524679,
+          1028.1848124428502
+        ],
+        [
+          16.472253981371562,
+          1028.2851519668168
+        ],
+        [
+          16.311751254388255,
+          1033.1389471299572
+        ]
+      ],
+      "occupancy": "UNKNOWN",
+      "entrance_edge": 1
+    }
+  ]
+}

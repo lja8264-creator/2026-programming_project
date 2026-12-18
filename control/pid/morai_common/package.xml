@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>morai_common</name><version>0.1.0</version>
+  <description>Shared MORAI occupancy, collision and vehicle safety geometry.</description>
+  <maintainer email="a@todo.todo">a</maintainer><license>Proprietary</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>python3-numpy</exec_depend><exec_depend>python3-scipy</exec_depend>
+  <exec_depend>rclpy</exec_depend><exec_depend>rcl_interfaces</exec_depend><exec_depend>std_msgs</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
