@@ -1,0 +1,11 @@
+traffic_light_detector:
+  ros__parameters:
+    confidence: 0.35
+    image_size: 640
+    device: "0"
+    inference_hz: 15.0
+    image_timeout_s: 0.5
+    max_detections: 50
+traffic_light_viewer:
+  ros__parameters:
+    image_timeout_s: 0.5
