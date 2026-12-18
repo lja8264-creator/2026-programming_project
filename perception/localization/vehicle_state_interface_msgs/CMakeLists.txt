@@ -17,6 +17,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/VehicleControl.msg"
   "msg/RoutePlan.msg"
   "msg/LocalPlan.msg"
+  "msg/LocalPlanCandidates.msg"
   "msg/LidarObstacle.msg"
   "msg/LidarObstacles.msg"
   "msg/TrackedObstacle.msg"
